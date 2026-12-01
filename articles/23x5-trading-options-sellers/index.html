@@ -536,6 +536,15 @@
   .ots-fig { --ink-gold: #8a5d00; --data-navy: #1f3a5f; --data-red: #c0392b; }
   [data-theme="dark"] .ots-fig { --ink-gold: #e3ad45; --data-navy: #4f80bd; --data-red: #e06a5a; }
   .ots-fig .ots-svg { width: 100%; min-width: 640px; height: auto; display: block; }
+  .ots-fig .ots-svg { font-family: 'Inter', system-ui, sans-serif; }
+  .ots-fig .ots-svg [font-size="9"] { font-size: 10px; }
+  .ots-fig .ots-svg [font-size="9.5"] { font-size: 10.5px; }
+  .ots-fig .ots-svg [font-size="10"] { font-size: 11px; }
+  .ots-fig .ots-svg [font-size="10.5"] { font-size: 11.5px; }
+  .ots-fig .ots-svg [font-size="11"] { font-size: 12px; }
+  .ots-fig .ots-svg [font-size="11.5"] { font-size: 12.5px; }
+  .ots-fig .ots-svg [font-size="12.5"] { font-size: 13px; }
+  .ots-fig .ots-svg [font-size="12.5"] { font-size: 13px; }
   .ots-fig .ots-svg [fill="#1b2430"] { fill: var(--fg); }
   .ots-fig .ots-svg [fill="#5b6675"] { fill: var(--fg-meta); }
   .ots-fig .ots-svg [fill="#8a5d00"] { fill: var(--ink-gold); }
@@ -549,7 +558,6 @@
   [data-theme="dark"] .ots-fig .ots-svg rect[opacity][fill="#c9ced6"] { fill: #ffffff; opacity: 0.07; }
   .src-line { font-size: 0.8rem !important; color: var(--fg-meta) !important; font-style: italic; }
   .src-line a { color: var(--accent); text-decoration: none; }
-  .ai-note { max-width: 760px; margin: 14px 0 0; font-size: 0.82rem; font-style: italic; color: var(--fg-meta); }
   .article-body ul.checklist { list-style: none; padding-left: 0; }
   .article-body ul.checklist li { position: relative; padding-left: 1.9em; margin-bottom: 0.6em; }
   .article-body ul.checklist li::before { content: "\2610"; position: absolute; left: 0.1em; top: 0; color: var(--accent); font-size: 1.15em; }
@@ -645,7 +653,6 @@
         <span class="article-meta-sep" aria-hidden="true">·</span>
         <span>Facts last checked November 30, 2026</span>
       </div>
-      <p class="ai-note">This article is research constructed using AI, and AI can and does make mistakes.</p>
     </header>
 
     <!-- Article body -->
@@ -821,8 +828,8 @@
     <text x="165.8" y="164" text-anchor="middle">Holder exercise cutoff</text><text x="165.8" y="177" text-anchor="middle">(broker may be earlier)</text>
     <text x="330" y="150" text-anchor="start" font-weight="700" fill="#8a5d00">9:00 PM</text>
     <text x="330" y="164" text-anchor="start">Exchange overnight</text><text x="330" y="177" text-anchor="start">session opens (new)</text>
-    <text x="839.5" y="150" text-anchor="middle" font-weight="700">9:30 AM</text>
-    <text x="839.5" y="164" text-anchor="middle">Regular open; most</text><text x="839.5" y="177" text-anchor="middle">see assignment by now</text>
+    <text x="852" y="150" text-anchor="end" font-weight="700">9:30 AM</text>
+    <text x="852" y="164" text-anchor="end">Regular open; most</text><text x="852" y="177" text-anchor="end">see assignment by now</text>
   </g>
   <text x="60" y="203" font-size="9.5" fill="#5b6675">Expiration day → next business day, Eastern Time (not to scale after midnight)</text>
 </svg><figcaption class="article-img-caption">Figure 3. The expiration evening. The exercise decision is made at 5:30 PM using whatever the stock did after the close; from 9:00 PM the stock trades on exchanges until the open.</figcaption></figure>
@@ -938,7 +945,8 @@
 
       <div class="article-meta-section">
         <h3>Credits</h3>
-        <p>Article illustrations were AI-generated. Figures 1–4 were created by the author for this article.</p>
+        <p>Article illustrations were created using Grok Imagine (xAI). Figures 1–4 were created by the author for this article.</p>
+        <p>This article is research constructed using AI, and AI can and does make mistakes.</p>
       </div>
 
       <!-- Legal Disclaimer -->
