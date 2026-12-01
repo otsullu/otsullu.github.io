@@ -159,6 +159,12 @@ const FOUNDER_QUOTES = [
 
 const DISPATCH_DATA = [
   {
+    title: '23x5 Overnight Stock Trading: What Options Sellers Need to Know',
+    excerpt: 'From December 6, 2026, US stocks trade nearly 23 hours a day, five days a week, but your single-stock and ETF options still don\'t trade overnight. What covered call and cash-secured put sellers need to know about overnight gaps, the expiration evening and assignment, why TPD must be frozen when options aren\'t trading, and a ten-point checklist.',
+    series: 'Options Education · Market Structure',
+    url: '/articles/23x5-trading-options-sellers/',
+  },
+  {
     title: 'Systematic Roll Triggers',
     excerpt: 'When does rolling a covered call or cash-secured put help, and when does it hurt? Using Colin Bennett\'s Trading Volatility: the small-sample noise in realized volatility, the four volatility regimes and the delta your screen doesn\'t show, skew theta and vanna, and the square-root-of-time calendar test, ending in a three-step roll protocol.',
     series: 'Options Education · Rolling',

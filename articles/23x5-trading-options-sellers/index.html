@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026 | OTS Ullu</title>
+  <meta name="description" content="US stocks trade 23 hours a day from December 6, 2026, but single-stock options don&#x27;t. What covered call and cash-secured put sellers need to know about overnight gaps, expiration, assignment and TPD." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026" />
+  <meta property="og:description" content="US stocks trade 23 hours a day from December 6, 2026, but single-stock options don&#x27;t. What covered call and cash-secured put sellers need to know about overnight gaps, expiration, assignment and TPD." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://otsullu.com/articles/23x5-trading-options-sellers/" />
+  <meta property="og:image" content="https://otsullu.com/assets/img/articles/23x5-trading-options-sellers/img-01-hero.jpg" />
+  <meta property="article:author" content="Sam Vishwas" />
+  <meta property="article:section" content="Options Education" />
+  <meta property="article:tag" content="23x5 Trading, Overnight Stock Trading, Covered Calls, Cash-Secured Puts, Options Assignment, Expiration Risk, Extended Hours Options, TPD" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026" />
+  <meta name="twitter:description" content="US stocks trade 23 hours a day from December 6, 2026, but single-stock options don&#x27;t. What covered call and cash-secured put sellers need to know about overnight gaps, expiration, assignment and TPD." />
+  <meta name="twitter:image" content="https://otsullu.com/assets/img/articles/23x5-trading-options-sellers/img-01-hero.jpg" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://otsullu.com/articles/23x5-trading-options-sellers/" />
+
+  <!-- Schema.org Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026",
+    "description": "US stocks trade 23 hours a day from December 6, 2026, but single-stock options don&#x27;t. What covered call and cash-secured put sellers need to know about overnight gaps, expiration, assignment and TPD.",
+    "author": {
+      "@type": "Person",
+      "name": "Sam Vishwas",
+      "url": "https://www.linkedin.com/in/samvishwas/"
+    },
+    "datePublished": "2026-11-30",
+    "image": "https://otsullu.com/assets/img/articles/23x5-trading-options-sellers/img-01-hero.jpg",
+    "publisher": {
+      "@type": "Organization",
+      "name": "OTS Ullu",
+      "url": "https://otsullu.com"
+    }
+  }
+  </script>
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://otsullu.com"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://otsullu.com/articles/"},
+      {"@type": "ListItem", "position": 3, "name": "23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026"}
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🦉</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css?v=20261130" />
+
+  <!-- Inline theme flash prevention -->
+  <script>
+  (function(){
+    try {
+      var t = localStorage.getItem('ots-theme');
+      var p = localStorage.getItem('ots-palette');
+      var valid = ['teal','gold','blue','indigo','forest','copper','burgundy','graphite','cyan','amber'];
+      var pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', (t === 'dark' || t === 'light') ? t : pref);
+      var palette = (p && valid.indexOf(p) !== -1) ? p : valid[Math.floor(Math.random() * valid.length)];
+      document.documentElement.setAttribute('data-palette', palette);
+    } catch(e) {}
+  })();
+  </script>
+
+  <style>
+  /* ── ARTICLE-SPECIFIC STYLES ──────────────────────────────────────── */
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--fg-meta);
+    margin-bottom: 32px;
+  }
+  .breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 150ms;
+  }
+  .breadcrumb a:hover { opacity: 0.75; }
+  .breadcrumb-sep {
+    color: var(--fg-meta);
+    opacity: 0.5;
+  }
+
+  .article-header {
+    max-width: 760px;
+    margin: 0 auto 40px;
+  }
+  .article-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin-bottom: 20px;
+  }
+  .article-lede {
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--fg-secondary);
+    font-style: italic;
+    margin-bottom: 24px;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--fg-meta);
+  }
+  .article-meta-sep { opacity: 0.4; }
+  .article-meta strong { color: var(--fg-secondary); font-weight: 600; }
+
+  .article-body {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .article-body p {
+    font-size: clamp(1rem, 2vw, 1.08rem);
+    line-height: 1.78;
+    color: var(--fg);
+    margin-bottom: 1.4em;
+  }
+  .article-body p:last-child { margin-bottom: 0; }
+
+  .article-section-heading {
+    font-size: clamp(1.35rem, 3vw, 1.65rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin: 56px 0 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .article-subheading {
+    font-size: clamp(1.05rem, 2.4vw, 1.22rem);
+    font-weight: 700;
+    color: var(--fg);
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    margin: 40px 0;
+    padding: 20px 28px;
+    background: var(--accent-tint-10);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+  .pull-quote p {
+    font-size: clamp(1.15rem, 2.5vw, 1.35rem) !important;
+    font-style: italic;
+    color: var(--fg) !important;
+    margin-bottom: 0 !important;
+    line-height: 1.55 !important;
+  }
+
+  .example-callout {
+    margin: 28px 0;
+    padding: 18px 22px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+  }
+  .example-callout .example-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .example-callout p {
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+    color: var(--fg-secondary) !important;
+    margin-bottom: 0.5em !important;
+  }
+  .example-callout p:last-child { margin-bottom: 0 !important; }
+  .example-callout strong { color: var(--fg); }
+
+  .article-body ul {
+    margin: 0 0 1.4em 0;
+    padding-left: 1.6em;
+    list-style: disc;
+  }
+  .article-body ul li {
+    font-size: clamp(1rem, 2vw, 1.08rem);
+    line-height: 1.78;
+    color: var(--fg);
+    margin-bottom: 0.8em;
+  }
+  .article-body ul li strong {
+    color: var(--fg);
+  }
+
+  /* ── DATA TABLE ── */
+  .article-table-wrap {
+    margin: 28px 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+  .article-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    table-layout: auto;
+  }
+  .article-table caption {
+    caption-side: top;
+    font-weight: 700;
+    color: var(--fg-secondary);
+    padding: 14px 14px 4px;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .article-table th,
+  .article-table td {
+    text-align: left;
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    line-height: 1.4;
+    vertical-align: top;
+  }
+  .article-table thead th {
+    color: var(--fg-secondary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .article-table tbody tr:last-child td { border-bottom: none; }
+  .article-table .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .article-img-wrap {
+    margin: 40px 0;
+  }
+  .article-img-wrap img {
+    width: 100%;
+    border-radius: var(--r-lg);
+    display: block;
+    box-shadow: var(--shadow-md);
+  }
+  .article-img-caption {
+    font-size: 0.8rem;
+    color: var(--fg-meta);
+    text-align: center;
+    margin: 10px 0 0 !important;
+    line-height: 1.5 !important;
+  }
+  .cas-hl { background: var(--accent-tint-10); font-weight: 600; }
+  .formula-label { margin-bottom: 0.4em !important; }
+  .formula-code {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 1.4em;
+  }
+  .article-references {
+    margin: 48px 0 40px;
+    padding: 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .article-references h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fg-secondary);
+    margin: 0 0 20px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+  .article-references ul { list-style: none; padding: 0; margin: 0; }
+  .ref-card {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-card:last-child { border-bottom: none; }
+  .ref-year {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 2px;
+    min-width: 84px;
+  }
+  .ref-body {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--fg-secondary);
+    margin: 0;
+  }
+  .ref-body a { color: var(--accent); }
+
+  .author-card {
+    margin: 40px 0;
+    padding: 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .author-card-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .author-card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0 0 14px;
+  }
+  .author-card p {
+    font-size: 0.88rem !important;
+    line-height: 1.7 !important;
+    color: var(--fg-secondary) !important;
+    margin-bottom: 0.8em !important;
+  }
+  .author-card p:last-child { margin-bottom: 0 !important; }
+
+  .article-meta-section {
+    margin: 32px 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .article-meta-section h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-meta);
+    margin: 0 0 10px;
+  }
+  .article-meta-section p {
+    font-size: 0.82rem !important;
+    line-height: 1.65 !important;
+    color: var(--fg-meta) !important;
+    margin-bottom: 0.6em !important;
+  }
+
+  .pdf-download-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 48px 0 24px;
+    padding: 24px 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .btn-pdf-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    transition: opacity 150ms;
+  }
+  .btn-pdf-download svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn-pdf-download:hover { opacity: 0.85; }
+  .pdf-download-note { font-size: 0.78rem; color: var(--fg-meta); }
+
+  .disclaimer-box {
+    margin: 40px 0;
+    padding: 20px 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+  .disclaimer-box p {
+    font-size: 0.82rem !important;
+    line-height: 1.65 !important;
+    color: var(--fg-meta) !important;
+    font-style: italic;
+    margin-bottom: 0 !important;
+  }
+
+  @media print {
+    .article-body { max-width: 100% !important; }
+    .article-table-wrap { overflow: visible !important; }
+    .article-table { font-size: 0.7rem !important; }
+    .article-table th, .article-table td { padding: 5px 8px !important; }
+    .article-table thead th { font-size: 0.6rem !important; }
+    .article-table-wrap, .article-table tr {
+      break-inside: avoid !important; page-break-inside: avoid !important;
+    }
+    .article-img-wrap, .article-img-caption, .pull-quote, .example-callout, .author-card, .disclaimer-box {
+      break-inside: avoid !important; page-break-inside: avoid !important;
+    }
+  }
+
+  .article-video-thumb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .article-video-thumb-link {
+    position: relative;
+    width: 55%;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    display: block;
+    text-decoration: none;
+  }
+  .article-video-thumb-link img {
+    width: 100%;
+    display: block;
+  }
+  .article-video-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.05) 50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 180ms;
+  }
+  .article-video-thumb-link:hover .article-video-thumb-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 50%);
+  }
+  .article-video-play-btn {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #111;
+    transition: transform 180ms;
+    flex-shrink: 0;
+  }
+  .article-video-play-btn svg { width: 26px; height: 26px; margin-left: 4px; }
+  .article-video-thumb-link:hover .article-video-play-btn { transform: scale(1.08); }
+  .article-video-thumb-label {
+    position: absolute;
+    bottom: 14px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+  @media (max-width: 520px) {
+    .article-video-thumb-link { width: 100%; }
+  }
+
+  .article-body ol { margin: 0 0 1.4em 0; padding-left: 1.6em; list-style: decimal; }
+  .article-body ol li { font-size: clamp(1rem, 2vw, 1.08rem); line-height: 1.78; color: var(--fg); margin-bottom: 0.8em; }
+  .article-body li ul, .article-body li ol { margin: 0.5em 0 0; }
+  .example-callout ul, .example-callout ol { margin-bottom: 0.4em; }
+  .example-callout li { font-size: 0.95rem !important; line-height: 1.65 !important; color: var(--fg-secondary) !important; }
+  .li-cont { display: block; margin-top: 0.4em; }
+  .formula-display {
+    display: block; text-align: center; font-family: 'Lora', Georgia, serif; font-size: 1.05rem !important;
+    color: var(--fg) !important; margin: 0.6em 0 1em !important; padding: 10px 14px; overflow-x: auto;
+    background: var(--accent-tint-10); border-radius: var(--r-md);
+  }
+  .formula-display sub, .article-body sub { font-size: 0.72em; }
+  .table-source { font-size: 0.8rem !important; color: var(--fg-meta) !important; font-style: italic; margin-top: -16px !important; }
+  .chart-figure { overflow-x: auto; margin: 40px 0; padding: 16px 14px 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-lg); }
+  .chart { width: 100%; min-width: 560px; height: auto; display: block; font-family: 'Inter', system-ui, sans-serif; }
+  .chart .grid { stroke: var(--border); stroke-width: 1; }
+  .chart .tick { fill: var(--fg-meta); font-size: 12px; }
+  .chart .tick.cat { fill: var(--fg-secondary); font-weight: 600; }
+  .chart .axis-title, .chart .legend { fill: var(--fg-secondary); font-size: 12px; }
+  .chart .val { fill: var(--fg); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chart .ref { stroke: var(--fg-meta); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .chart .ref.strong { stroke: var(--fg-secondary); stroke-width: 2; }
+  .chart .ref-label { fill: var(--fg-meta); font-size: 11.5px; }
+  .chart .series-accent { stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+  .chart .dot-accent { fill: var(--accent); stroke: var(--bg-elev); stroke-width: 2; }
+  .chart .bar-accent { fill: var(--accent); }
+  .chart .bar-neutral { fill: var(--fg-meta); opacity: 0.55; }
+  .chart .hit { fill: transparent; }
+  .chart .pt:hover .bar-accent, .chart .pt:hover .bar-neutral { opacity: 0.8; }
+  .chart .pt:hover .dot-accent { r: 6.5; }
+  @media print {
+    .chart { min-width: 0 !important; }
+    .chart-figure { overflow: visible !important; }
+    .chart-figure, .example-callout, .formula-display { break-inside: avoid !important; page-break-inside: avoid !important; }
+  }
+  /* ── 23x5 FIGURES: source SVGs re-mapped to theme tokens ── */
+  .ots-fig { --ink-gold: #8a5d00; --data-navy: #1f3a5f; --data-red: #c0392b; }
+  [data-theme="dark"] .ots-fig { --ink-gold: #e3ad45; --data-navy: #4f80bd; --data-red: #e06a5a; }
+  .ots-fig .ots-svg { width: 100%; min-width: 640px; height: auto; display: block; }
+  .ots-fig .ots-svg [fill="#1b2430"] { fill: var(--fg); }
+  .ots-fig .ots-svg [fill="#5b6675"] { fill: var(--fg-meta); }
+  .ots-fig .ots-svg [fill="#8a5d00"] { fill: var(--ink-gold); }
+  .ots-fig .ots-svg [fill="#1f3a5f"] { fill: var(--data-navy); }
+  .ots-fig .ots-svg [stroke="#1f3a5f"] { stroke: var(--data-navy); }
+  .ots-fig .ots-svg [fill="#c0392b"] { fill: var(--data-red); }
+  .ots-fig .ots-svg [stroke="#c0392b"] { stroke: var(--data-red); }
+  .ots-fig .ots-svg [stroke="#e4e8ee"], .ots-fig .ots-svg [stroke="#b6bfcb"] { stroke: var(--border); }
+  .ots-fig .ots-svg [stroke="#8792a2"] { stroke: var(--fg-meta); }
+  [data-theme="dark"] .ots-fig .ots-svg text[fill="#2e7d5b"] { fill: #6fb08f; }
+  [data-theme="dark"] .ots-fig .ots-svg rect[opacity][fill="#c9ced6"] { fill: #ffffff; opacity: 0.07; }
+  .src-line { font-size: 0.8rem !important; color: var(--fg-meta) !important; font-style: italic; }
+  .src-line a { color: var(--accent); text-decoration: none; }
+  .ai-note { max-width: 760px; margin: 14px 0 0; font-size: 0.82rem; font-style: italic; color: var(--fg-meta); }
+  .article-body ul.checklist { list-style: none; padding-left: 0; }
+  .article-body ul.checklist li { position: relative; padding-left: 1.9em; margin-bottom: 0.6em; }
+  .article-body ul.checklist li::before { content: "\2610"; position: absolute; left: 0.1em; top: 0; color: var(--accent); font-size: 1.15em; }
+  .formula-code-box {
+    display: inline-block; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.98rem;
+    background: var(--accent-tint-10); padding: 8px 14px; border-radius: var(--r-md); color: var(--fg);
+  }
+  .article-table td strong { color: var(--fg); }
+  .ref-body { word-break: break-word; }
+  .article-references.sources-list .ref-card { padding: 7px 0; gap: 10px; }
+  .article-references.sources-list .ref-year { min-width: 34px; }
+  @media print {
+    .article-references.sources-list .ref-card { padding: 2px 0 !important; background: none !important; border: none !important; }
+    .article-references.sources-list .ref-year { background: none !important; padding: 0 !important; min-width: 28px !important; align-self: flex-start; }
+    .article-references.sources-list .ref-body { font-size: 0.72rem !important; line-height: 1.4 !important; }
+    .ots-fig .ots-svg { min-width: 0 !important; }
+    .chart-figure, .example-callout { break-inside: avoid !important; page-break-inside: avoid !important; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── GLOBAL NAV ─────────────────────────────────────────────────── -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand" aria-label="OTS Ullu Home">
+      <span class="brand-wordmark">OTS<span class="brand-ullu"> Ullu</span></span>
+    </a>
+    <button class="config-trigger" id="configTrigger"
+            aria-label="Open preferences"
+            aria-expanded="false"
+            aria-controls="configPanel"
+            aria-haspopup="dialog">
+      <img src="../../assets/img/ots-ullu-mascot.jpeg" alt="" class="brand-mark" aria-hidden="true" />
+    </button>
+  </div>
+</header>
+
+<!-- ── CONFIG PANEL ───────────────────────────────────────────────── -->
+<div class="config-panel" id="configPanel" hidden role="dialog" aria-label="Display preferences">
+  <div class="config-header">
+    <span class="config-title">Preferences</span>
+    <button class="config-close" id="configClose" aria-label="Close preferences">&#x2715;</button>
+  </div>
+  <div class="config-body">
+    <div class="config-row">
+      <span class="config-label">Theme</span>
+      <div class="theme-toggle" id="themeToggle" role="group" aria-label="Choose theme">
+        <button class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" data-theme="dark"  aria-pressed="true">Dark</button>
+      </div>
+    </div>
+    <div class="config-row">
+      <span class="config-label">Accent</span>
+      <div class="palette-grid" id="paletteGrid" role="group" aria-label="Choose accent colour"></div>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+  <div class="container" style="padding-top:48px; padding-bottom:80px;">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-row">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/#observatory">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="/articles/">Articles</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="/articles/23x5-trading-options-sellers/" aria-current="page">23x5 Trading for Options Sellers</a>
+      </nav>
+      <button type="button" class="pdf-share-btn article-share-btn"
+              data-share-url="https://otsullu.com/articles/23x5-trading-options-sellers/"
+              title="Copy a shareable link to this article"
+              aria-label="Copy a shareable link to this article">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="pdf-share-label">Copy link</span>
+      </button>
+    </div>
+
+    <!-- Article header -->
+    <header class="article-header">
+      <h1 class="article-title">23x5 Overnight Stock Trading: What Options Sellers Need to Know Before December 6, 2026</h1>
+      <p class="article-lede">Covered calls, cash-secured puts, expiration risk and TPD when the stock trades all night and your option doesn't.</p>
+      <div class="article-meta">
+        <span><strong><a href="https://www.linkedin.com/in/samvishwas/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;">Sam Vishwas</a></strong></span>
+        <span class="article-meta-sep" aria-hidden="true">·</span>
+        <span>Options Education</span>
+        <span class="article-meta-sep" aria-hidden="true">·</span>
+        <span>Market Structure</span>
+        <span class="article-meta-sep" aria-hidden="true">·</span>
+        <span>November 30, 2026</span>
+        <span class="article-meta-sep" aria-hidden="true">·</span>
+        <span>Facts last checked November 30, 2026</span>
+      </div>
+      <p class="ai-note">This article is research constructed using AI, and AI can and does make mistakes.</p>
+    </header>
+
+    <!-- Article body -->
+    <article class="article-body">
+
+      <div class="article-img-wrap">
+        <img src="../../assets/img/articles/23x5-trading-options-sellers/img-01-hero.jpg" alt="Illustration: an options trader at a desk at 2 AM; gold stock charts keep moving while the option chart on the right monitor is flat." />
+      </div>
+
+      <h2 class="article-section-heading">The Stock Trades All Night. Your Option Doesn't.</h2>
+
+      <p>Starting Sunday evening, December 6, 2026, you can trade US equities nearly 23 hours a day, five days a week, on registered exchanges including Nasdaq, NYSE Arca, Cboe EDGX and MEMX, as well as participating ATSs. Your single-stock and ETF options still don't trade overnight. Index options such as SPX, XSP, VIX and RUT are the exception: they already trade from 8:15 PM to 9:25 AM ET in Cboe Global Trading Hours. RUT joined that session in February 2026.</p>
+
+      <p>The stock can move all night, and you can't touch the option until it reopens.</p>
+
+      <p>So before you sell your next contract, decide one thing: how big an overnight stock move you can carry.</p>
+
+      <p class="src-line">Sources: <a href="#src-9">[9]</a> <a href="#src-11">[11]</a> <a href="#src-13">[13]</a> <a href="#src-22">[22]</a> <a href="#src-23">[23]</a> <a href="#src-24">[24]</a></p>
+
+      <figure class="chart-figure ots-fig" role="group" aria-label="Timeline of an Eastern Time trading day: US stocks trade pre-market, regular, after-hours and overnight from 9 PM to 4 AM; index options trade in Global Trading Hours from 8:15 PM; about 30 extended-hours option classes trade from 7:30 AM to 4:15 PM; most single-stock and ETF options trade only 9:30 AM to 4:00 PM."><svg class="ots-svg" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="24-hour timeline comparing stock and option trading sessions">
+  <!-- danger band: single-stock option closed while stock trades -->
+  <rect x="515" y="40" width="365" height="215" fill="#d49a1f" opacity="0.10"/>
+  <rect x="150" y="40" width="167.3" height="215" fill="#d49a1f" opacity="0.10"/>
+  <text x="697" y="33" font-size="11" fill="#8a5d00" text-anchor="middle" font-weight="600">Stock can move, single-stock option can't</text>
+  <text x="233" y="33" font-size="11" fill="#8a5d00" text-anchor="middle" font-weight="600">…until 9:30 AM</text>
+
+  <!-- row labels -->
+  <g font-size="11.5" fill="#1b2430">
+    <text x="8" y="70" font-weight="700">US stocks</text><text x="8" y="84" font-size="9.5" fill="#5b6675">exchanges, 23x5</text>
+    <text x="8" y="120" font-weight="700">Index options</text><text x="8" y="134" font-size="9.5" fill="#5b6675">SPX, XSP, VIX, RUT</text>
+    <text x="8" y="170" font-weight="700">Extended-hours</text><text x="8" y="184" font-size="9.5" fill="#5b6675">option classes (~30)</text>
+    <text x="8" y="220" font-weight="700">Most single-stock</text><text x="8" y="234" font-size="9.5" fill="#5b6675">and ETF options</text>
+  </g>
+
+  <!-- stocks row -->
+  <rect x="150" y="60" width="167.3" height="28" fill="#6f95c2"/>
+  <rect x="317.3" y="60" width="197.7" height="28" fill="#1f3a5f"/>
+  <rect x="515" y="60" width="121.7" height="28" fill="#6f95c2"/>
+  <rect x="636.7" y="60" width="30.4" height="28" fill="#c9ced6"/>
+  <rect x="667.1" y="60" width="212.9" height="28" fill="#d49a1f"/>
+  <g font-size="10" fill="#fff" text-anchor="middle">
+    <text x="233.6" y="78">Pre-market</text><text x="416.1" y="78">Regular</text><text x="575.8" y="78">After-hours</text>
+    <text x="773.5" y="78">Overnight 9 PM–4 AM</text>
+  </g>
+  <text x="651.9" y="78" font-size="9" fill="#3a4350" text-anchor="middle">pause</text>
+
+  <!-- index options row -->
+  <rect x="150" y="110" width="164.8" height="28" fill="#d49a1f"/>
+  <rect x="317.3" y="110" width="205.3" height="28" fill="#2e7d5b"/>
+  <rect x="522.6" y="110" width="22.8" height="28" fill="#6fb08f"/>
+  <rect x="644.3" y="110" width="235.7" height="28" fill="#d49a1f"/>
+  <g font-size="10" fill="#fff" text-anchor="middle">
+    <text x="232.4" y="128">GTH</text><text x="420" y="128">Regular</text><text x="762" y="128">GTH from 8:15 PM</text>
+  </g>
+
+  <!-- extended-hours classes -->
+  <rect x="256.5" y="160" width="58.3" height="28" fill="#6fb08f"/>
+  <rect x="317.3" y="160" width="197.7" height="28" fill="#2e7d5b"/>
+  <rect x="515" y="160" width="7.6" height="28" fill="#6fb08f"/>
+  <g font-size="10" fill="#fff" text-anchor="middle"><text x="285.6" y="178">7:30</text><text x="416.1" y="178">Regular</text></g>
+  <text x="528" y="178" font-size="9.5" fill="#2e7d5b">Curb to 4:15</text>
+  <text x="700" y="178" font-size="10" fill="#8a5d00" text-anchor="middle">no overnight session</text>
+
+  <!-- most single-stock -->
+  <rect x="317.3" y="210" width="197.7" height="28" fill="#2e7d5b"/>
+  <text x="416.1" y="228" font-size="10" fill="#fff" text-anchor="middle">9:30 AM–4:00 PM</text>
+  <text x="700" y="228" font-size="10" fill="#8a5d00" text-anchor="middle">no overnight session</text>
+
+  <!-- axis -->
+  <line x1="150" y1="258" x2="880" y2="258" stroke="#8792a2"/>
+  <g font-size="9.5" fill="#5b6675" text-anchor="middle">
+    <line x1="150" y1="258" x2="150" y2="263" stroke="#8792a2"/><text x="150" y="275">4 AM</text>
+    <line x1="271.7" y1="258" x2="271.7" y2="263" stroke="#8792a2"/><text x="271.7" y="275">8 AM</text>
+    <line x1="393.3" y1="258" x2="393.3" y2="263" stroke="#8792a2"/><text x="393.3" y="275">12 PM</text>
+    <line x1="515" y1="258" x2="515" y2="263" stroke="#8792a2"/><text x="515" y="275">4 PM</text>
+    <line x1="636.7" y1="258" x2="636.7" y2="263" stroke="#8792a2"/><text x="636.7" y="275">8 PM</text>
+    <line x1="758.3" y1="258" x2="758.3" y2="263" stroke="#8792a2"/><text x="758.3" y="275">12 AM</text>
+    <line x1="880" y1="258" x2="880" y2="263" stroke="#8792a2"/><text x="880" y="275">4 AM</text>
+  </g>
+  <text x="515" y="290" font-size="9.5" fill="#5b6675" text-anchor="middle">Eastern Time, Monday–Friday (night session runs Sunday–Thursday nights)</text>
+
+  <!-- legend -->
+  <g font-size="10" fill="#1b2430">
+    <rect x="150" y="303" width="12" height="12" fill="#1f3a5f"/><text x="167" y="313">Stock regular</text>
+    <rect x="255" y="303" width="12" height="12" fill="#6f95c2"/><text x="272" y="313">Stock extended</text>
+    <rect x="370" y="303" width="12" height="12" fill="#d49a1f"/><text x="387" y="313">Overnight / GTH</text>
+    <rect x="490" y="303" width="12" height="12" fill="#2e7d5b"/><text x="507" y="313">Options regular</text>
+    <rect x="610" y="303" width="12" height="12" fill="#6fb08f"/><text x="627" y="313">Options extended / Curb</text>
+  </g>
+</svg><figcaption class="article-img-caption">Figure 1. A trading day once 23x5 starts. The shaded zone is where your single-stock or ETF option can't trade but the underlying stock can. Venue hours differ slightly; for example, Nasdaq's night session initially ends at 3:55 AM.</figcaption></figure>
+
+      <h2 class="article-section-heading">What's New, and What Stays the Same</h2>
+
+      <p><strong>Options got extended hours first.</strong> On October 19, 2026, Cboe C1 and NYSE American began trading roughly 30 option classes in a morning session from 7:30 AM to 9:25 AM ET, plus a Curb window from 4:00 PM to 4:15 PM ET. ETF classes like SPY and QQQ already traded until 4:15 PM, so for them only the morning window is new. None of these classes trade overnight, unlike index options in Global Trading Hours. Your broker may support the new sessions later than the exchanges.</p>
+
+      <p><strong>Equities go 23x5 on December 6, 2026.</strong> The night stock session runs from 9:00 PM to 4:00 AM ET, Sunday through Thursday nights. Trading opens Sunday evening, December 6, but anything that trades before midnight carries the next day's date, Monday, December 7. Some venue launches remain subject to final regulatory and operational readiness. 24X intends to join that day; its January 24, 2027 fallback applies only if the Equity Data Plans cannot provide consolidated SIP data for the overnight session by December 6.</p>
+
+      <p><strong>Overnight trading itself isn't new. Exchange overnight trading is.</strong> Many brokers have offered overnight trading for years through alternative trading systems (ATSs). What changes on December 6 is that registered exchanges run the night session, and its quotes and trades flow into the consolidated SIP feed. Expect more overnight volume, and more visible overnight prices, on the names you sell options on.</p>
+
+      <p><strong>Venues treat resting orders differently.</strong> Nasdaq's night session initially ends at 3:55 AM ET and cancels its open orders before the 4:00 AM session. Cboe EDGX cancels orders still on its book at 8:00 PM and resumes trading at 9:00 PM. MEMX keeps open orders on its book when its night session ends at 4:00 AM. Your broker's overnight hours may be shorter than the venue's.</p>
+
+      <p><strong>Your option sits still.</strong> Most single-stock and ETF options stop at 4:00 PM ET and reopen at 9:30 AM. Classes in the extended-hours program trade until 4:15 PM and reopen at 7:30 AM.</p>
+
+      <p><strong>Margin is an open question.</strong> As of this writing, we found no public statement from major brokers on whether overnight prices drive margin, stops or alerts.</p>
+
+      <p>What doesn't change: contract terms, T+1 settlement, and the 4:00 PM ET close as the in-the-money test.</p>
+
+      <p class="src-line">Sources: <a href="#src-1">[1]</a> <a href="#src-2">[2]</a> <a href="#src-3">[3]</a> <a href="#src-4">[4]</a> <a href="#src-5">[5]</a> <a href="#src-9">[9]</a> <a href="#src-10">[10]</a> <a href="#src-11">[11]</a> <a href="#src-12">[12]</a> <a href="#src-13">[13]</a> <a href="#src-14">[14]</a> <a href="#src-15">[15]</a> <a href="#src-17">[17]</a> <a href="#src-22">[22]</a> <a href="#src-25">[25]</a></p>
+
+      <h2 class="article-section-heading">What This Means for Your TPD</h2>
+
+      <p>TPD, or Time Per Day, is a conservative measure of a short option's remaining extrinsic value per calendar day, per share. It is not realized income. Moves in intrinsic value are directional price movement, not time decay, so TPD tracks only the extrinsic part. Because it counts calendar days, the formula doesn't change under 23x5.</p>
+
+      <div class="pull-quote"><p><strong>The one rule: freeze TPD, or flag it as stale, whenever options aren't trading.</strong> Overnight the stock moves, but the option quote doesn't.</p></div>
+
+      <figure class="chart-figure ots-fig" role="group" aria-label="Bar chart for a short $50 put with 9 days to expiration and the option mid frozen at $3.20. At the 4:00 PM close, stock $48, ExtNow $1.20 and TPD $0.12 a day, valid. At 2 AM with the stock at $47, ExtNow $0.20 and TPD $0.02, a false collapse. At 2 AM with the stock at $49, ExtNow $2.20 and TPD capped at $0.15, a false spike."><svg class="ots-svg" viewBox="0 0 900 268" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Bar chart showing how a frozen option mid and a moving stock price distort extrinsic value">
+  <text x="10" y="20" font-size="12.5" font-weight="700" fill="#1b2430">Short $50 put, 9 days to expiration. Option mid frozen at $3.20 after the 4:00 PM close.</text>
+  <g font-size="11" fill="#1b2430">
+    <text x="10" y="66" font-weight="600">4:00 PM close</text><text x="10" y="80" fill="#5b6675" font-size="10">S = $48.00, intrinsic $2.00</text>
+    <text x="10" y="131" font-weight="600">2:00 AM, stock falls</text><text x="10" y="145" fill="#5b6675" font-size="10">S = $47.00, intrinsic $3.00</text>
+    <text x="10" y="196" font-weight="600">2:00 AM, stock rises</text><text x="10" y="210" fill="#5b6675" font-size="10">S = $49.00, intrinsic $1.00</text>
+  </g>
+  <!-- scale: $0 at x=200, $1 = 200px -->
+  <line x1="200" y1="40" x2="200" y2="225" stroke="#8792a2"/>
+  <rect x="200" y="52" width="240" height="30" fill="#2e7d5b"/>
+  <rect x="200" y="117" width="40" height="30" fill="#c0392b" opacity="0.85"/>
+  <rect x="200" y="182" width="440" height="30" fill="#c0392b" opacity="0.85"/>
+  <g font-size="11" fill="#1b2430">
+    <text x="448" y="66" font-weight="600">ExtNow $1.20 → TPD $0.12/day</text><text x="448" y="80" font-size="10" fill="#5b6675">Valid: stock and option prices from the same moment</text>
+    <text x="248" y="131" font-weight="600">ExtNow $0.20 → TPD $0.02/day</text><text x="248" y="145" font-size="10" fill="#5b6675">False collapse: looks like time value vanished</text>
+    <text x="648" y="196" font-weight="600">ExtNow $2.20 → TPD $0.15</text><text x="648" y="210" font-size="10" fill="#5b6675">False spike, hits the RateOpen cap</text>
+  </g>
+  <g font-size="9.5" fill="#5b6675" text-anchor="middle">
+    <text x="200" y="240">$0</text><text x="400" y="240">$1.00</text><text x="600" y="240">$2.00</text>
+  </g>
+  <text x="200" y="262" font-size="9.5" fill="#5b6675" text-anchor="start">ExtNow = frozen mid − intrinsic; TPD = min(ExtNow / 10, RateOpen = $0.15)</text>
+</svg><figcaption class="article-img-caption">Figure 2. Why TPD must be frozen overnight. Only the 4:00 PM figure pairs prices from the same moment. The overnight figures mix a live stock price with a stale option quote, so on in-the-money strikes a pure directional move shows up as fake time-value change. RateOpen of $0.15 is an assumed value for illustration.</figcaption></figure>
+
+      <p>What changes is the risk behind each unit of TPD. A short call loses when the stock rises, so its overnight stock exposure is negative. A short put loses when the stock falls, so its overnight exposure is positive. A covered call is long stock plus a short call. You can trade the stock overnight as a hedge, though liquidity is thin and quotes may not be executable, and selling the shares leaves the call uncovered. Cash accounts can't sell short at any hour, so cash-secured put sellers in cash accounts can't hedge overnight by shorting the stock.</p>
+
+      <p>One hypothesis, not a finding: implied volatility may rise at the open.</p>
+
+      <h2 class="article-section-heading">How Expiration and Assignment Play Out</h2>
+
+      <p>At expiration, the in-the-money test uses the stock's 4:00 PM ET regular-hours close. Curb-eligible classes keep trading until 4:15 PM, but the test still uses the 4:00 PM price. OCC's exercise by exception is a processing procedure, not a guarantee: options at least $0.01 in the money are exercised unless contrary instructions are given.</p>
+
+      <p>Before expiration, early exercise is most likely on an in-the-money call whose time value is below an upcoming dividend.</p>
+
+      <p>After the close, 5:30 PM ET is the deadline for holders to decide whether to exercise. It is not a market close, and your broker may set an earlier cutoff. Firms then have a later deadline to pass those instructions to OCC; that is a firm deadline, not yours. OCC assigns exercises at random to clearing firms. Brokers allocate them to customers first in, first out, at random, or by another fair and equitable method, and must tell customers in writing which method they use. Shares settle T+1, so a Friday expiration settles Monday, if Monday is a business day.</p>
+
+      <figure class="chart-figure ots-fig" role="group" aria-label="Timeline from expiration day 4:00 PM to the next morning: 4:00 PM close sets the in-the-money test price; 5:30 PM holder exercise cutoff; 8:00 PM after-hours ends with a one-hour pause; 9:00 PM the new exchange overnight session opens; 4:00 AM pre-market begins; 9:30 AM regular open, by which most see assignment."><svg class="ots-svg" viewBox="0 0 900 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Expiration evening timeline from 3 PM to 10 AM the next day">
+  <rect x="102" y="88" width="738" height="34" fill="#d49a1f" opacity="0.12"/>
+  <text x="470" y="110" font-size="11" fill="#8a5d00" text-anchor="middle" font-weight="600">Your option has expired, but the stock keeps trading, and you may be assigned</text>
+  <line x1="60" y1="122" x2="860" y2="122" stroke="#8792a2" stroke-width="1.5"/>
+  <!-- markers -->
+  <g fill="#1f3a5f">
+    <circle cx="102" cy="122" r="6"/><circle cx="165.8" cy="122" r="6"/><circle cx="271.1" cy="122" r="6"/>
+    <circle cx="313.2" cy="122" r="6" fill="#d49a1f"/><circle cx="608" cy="122" r="6"/><circle cx="839.5" cy="122" r="6"/>
+  </g>
+  <g font-size="10.5" fill="#1b2430">
+    <!-- above -->
+    <text x="102" y="38" text-anchor="middle" font-weight="700">4:00 PM</text>
+    <text x="102" y="52" text-anchor="middle">Close sets the</text><text x="102" y="65" text-anchor="middle">ITM test price</text>
+    <line x1="102" y1="70" x2="102" y2="116" stroke="#b6bfcb"/>
+    <text x="271.1" y="38" text-anchor="middle" font-weight="700">8:00 PM</text>
+    <text x="271.1" y="52" text-anchor="middle">After-hours ends,</text><text x="271.1" y="65" text-anchor="middle">1-hour pause</text>
+    <line x1="271.1" y1="70" x2="271.1" y2="116" stroke="#b6bfcb"/>
+    <text x="608" y="38" text-anchor="middle" font-weight="700">4:00 AM</text>
+    <text x="608" y="52" text-anchor="middle">Pre-market</text><text x="608" y="65" text-anchor="middle">begins</text>
+    <line x1="608" y1="70" x2="608" y2="116" stroke="#b6bfcb"/>
+    <!-- below -->
+    <text x="165.8" y="150" text-anchor="middle" font-weight="700">5:30 PM</text>
+    <text x="165.8" y="164" text-anchor="middle">Holder exercise cutoff</text><text x="165.8" y="177" text-anchor="middle">(broker may be earlier)</text>
+    <text x="330" y="150" text-anchor="start" font-weight="700" fill="#8a5d00">9:00 PM</text>
+    <text x="330" y="164" text-anchor="start">Exchange overnight</text><text x="330" y="177" text-anchor="start">session opens (new)</text>
+    <text x="839.5" y="150" text-anchor="middle" font-weight="700">9:30 AM</text>
+    <text x="839.5" y="164" text-anchor="middle">Regular open; most</text><text x="839.5" y="177" text-anchor="middle">see assignment by now</text>
+  </g>
+  <text x="60" y="203" font-size="9.5" fill="#5b6675">Expiration day → next business day, Eastern Time (not to scale after midnight)</text>
+</svg><figcaption class="article-img-caption">Figure 3. The expiration evening. The exercise decision is made at 5:30 PM using whatever the stock did after the close; from 9:00 PM the stock trades on exchanges until the open.</figcaption></figure>
+
+      <div class="article-img-wrap">
+        <img src="../../assets/img/articles/23x5-trading-options-sellers/img-02-overnight-assignment.jpg" alt="Illustration: a city skyline split from sunset to night, with an envelope and a brass clock on the windowsill, symbolizing an overnight assignment notice." loading="lazy" />
+      </div>
+
+      <h3 class="article-subheading">A short put that turns after the bell</h3>
+
+      <p>Say you sold one $50 put for $1.00, or $100 total. On expiration day the stock closes at $50.20, so the put is out of the money and won't be exercised automatically. Then after-close earnings push the stock to $49.60 on thin volume, and the holder exercises before 5:30 PM. Assignment isn't automatic: it takes both that instruction and allocation to your short position. This time it's allocated to you, so you buy 100 shares at $50. The stock opens the next morning at $47.50.</p>
+
+      <figure class="chart-figure ots-fig" role="group" aria-label="Illustrative price path: the stock closes at $50.20 above the $50 strike, falls to $49.60 on after-close earnings, the holder exercises by 5:30 PM, and the stock slides through the exchange overnight session to open at $47.50."><svg class="ots-svg" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Price path of the stock from expiration afternoon to next morning's open">
+  <rect x="427.8" y="35" width="84.4" height="265" fill="#c9ced6" opacity="0.35"/>
+  <rect x="512.2" y="35" width="337.8" height="265" fill="#d49a1f" opacity="0.10"/>
+  <text x="470" y="50" font-size="9.5" fill="#5b6675" text-anchor="middle">pause</text>
+  <text x="681" y="50" font-size="10.5" fill="#8a5d00" text-anchor="middle" font-weight="600">Exchange overnight session: visible on SIP, tradable</text>
+  <!-- y grid: y(p)=40+(51-p)*65 -->
+  <g stroke="#e4e8ee"><line x1="70" y1="40" x2="860" y2="40"/><line x1="70" y1="170" x2="860" y2="170"/><line x1="70" y1="235" x2="860" y2="235"/></g>
+  <g font-size="10" fill="#5b6675" text-anchor="end"><text x="64" y="44">$51</text><text x="64" y="109">$50</text><text x="64" y="174">$49</text><text x="64" y="239">$48</text><text x="64" y="304">$47</text></g>
+  <line x1="70" y1="105" x2="860" y2="105" stroke="#c0392b" stroke-dasharray="6 5"/>
+  <text x="856" y="99" font-size="10.5" fill="#c0392b" text-anchor="end">$50 strike</text>
+  <line x1="70" y1="40" x2="70" y2="300" stroke="#8792a2"/>
+  <line x1="70" y1="300" x2="860" y2="300" stroke="#8792a2"/>
+  <polyline fill="none" stroke="#1f3a5f" stroke-width="3" stroke-linejoin="round"
+    points="90,79 174.4,92 258.9,131 343.3,137.5 427.8,144 512.2,170 596.7,196 681.1,222 765.6,241.5 850,267.5"/>
+  <g fill="#1f3a5f"><circle cx="174.4" cy="92" r="5"/><circle cx="258.9" cy="131" r="5"/><circle cx="343.3" cy="137.5" r="5"/><circle cx="850" cy="267.5" r="5" fill="#c0392b"/></g>
+  <g font-size="10.5" fill="#1b2430">
+    <text x="180" y="82">Close $50.20: OTM</text>
+    <text x="232" y="155">Earnings: $49.60</text>
+    <text x="350" y="128">Holder exercises</text>
+    <text x="836" y="288" text-anchor="end" font-weight="700" fill="#c0392b">Opens $47.50</text>
+  </g>
+  <g font-size="9.5" fill="#5b6675" text-anchor="middle">
+    <text x="90" y="316">3 PM</text><text x="174.4" y="316">4:00</text><text x="258.9" y="316">4:30</text><text x="343.3" y="316">5:30</text>
+    <text x="427.8" y="316">8 PM</text><text x="512.2" y="316">9 PM</text><text x="596.7" y="316">12 AM</text><text x="681.1" y="316">3 AM</text>
+    <text x="765.6" y="316">7 AM</text><text x="850" y="316">9:30</text>
+  </g>
+  <text x="465" y="334" font-size="9.5" fill="#5b6675" text-anchor="middle">Illustrative path; time axis not to scale</text>
+</svg><figcaption class="article-img-caption">Figure 4. The example's price path. The option expired at 4:00 PM, so it could not be traded afterwards under any schedule. What 23x5 adds is the shaded zone: overnight prices you can see on exchanges, and a stock you can trade, before you know whether you were assigned.</figcaption></figure>
+
+      <p>Unhedged, that's a $2.50 per share loss on the shares. Net of the $1.00 premium, you're down $1.50 per share, or $150 per contract. That risk existed before 23x5; after-close moves on expiration day are nothing new.</p>
+
+      <p><strong>What 23x5 changes is that you now face a decision overnight.</strong> The expired put can't be traded under any schedule. But from 9:00 PM you can watch the stock slide on exchange prices, and in a margin account you can sell the stock short as a hedge, before you know whether you were assigned. Assignment usually shows up the next morning. Say you short 100 shares overnight at $49.00:</p>
+
+      <div class="article-table-wrap"><table class="article-table"><thead><tr><th>Outcome</th><th>No hedge</th><th>Short 100 shares at $49.00 overnight</th></tr></thead><tbody><tr><td><strong>Assigned, opens $47.50</strong></td><td class="num">−$150</td><td>Shares bought at $50 offset the short at $49: −$100 + $100 premium = <strong>$0</strong></td></tr><tr><td><strong>Not assigned, opens $47.50</strong></td><td class="num">+$100</td><td>Premium kept, plus $150 gain on the short = <strong>+$250</strong>, but you held a naked short all night</td></tr><tr><td><strong>Not assigned, stock rebounds to $51</strong></td><td class="num">+$100</td><td>Premium kept, minus $200 loss on the short = <strong>−$100</strong></td></tr></tbody></table></div>
+
+      <p>The hedge trades a known loss for an unknown one. On thin overnight liquidity, with fills you may not get at the quoted price, and in an account that may not allow overnight shorting, the simpler defense is still the one in the checklist: don't carry near-the-money shorts into an after-close catalyst on expiration day.</p>
+
+      <p class="src-line">Sources: <a href="#src-2">[2]</a> <a href="#src-6">[6]</a> <a href="#src-7">[7]</a> <a href="#src-8">[8]</a> <a href="#src-16">[16]</a> <a href="#src-17">[17]</a> <a href="#src-18">[18]</a> <a href="#src-20">[20]</a> <a href="#src-21">[21]</a></p>
+
+      <h2 class="article-section-heading">Your Checklist</h2>
+
+      <div class="article-img-wrap">
+        <img src="../../assets/img/articles/23x5-trading-options-sellers/img-03-checklist.jpg" alt="Illustration: a stopped antique pocket watch beside a tablet with a rising gold chart and a blank checklist." loading="lazy" />
+      </div>
+
+      <ul class="checklist">
+        <li>On expiration day, close or roll near-the-strike positions well before the last 30 to 60 minutes.</li>
+        <li>Find your broker's exercise cutoff. It may be earlier than 5:30 PM ET.</li>
+        <li>Check for after-close earnings on expiration day.</li>
+        <li>Check in-the-money short calls before ex-dividend dates.</li>
+        <li>On names with heavy overnight news, widen strikes or cut size.</li>
+        <li>For the first few weeks after launch, log overnight gaps on your names before going back to normal size. (A rule of thumb, not a tested threshold.)</li>
+        <li>Keep overnight stock prints out of automated roll triggers.</li>
+        <li>Ask your broker which price sets overnight margin, whether stops and alerts work overnight, and which overnight hours it actually supports.</li>
+        <li>Freeze TPD, or flag it as stale, outside options trading hours.</li>
+        <li>Keep cash or shares ready to absorb an assignment.</li>
+      </ul>
+
+      <h2 class="article-section-heading">About TPD, and the Fine Print</h2>
+
+      <p>TPD is a proprietary OTS Ullu metric, not taken from any published source. It's capped at the rate the position was sold for, it's distinct from realized income, and it applies only to open short options.</p>
+
+      <p class="formula-label">The formula is:</p>
+
+      <p><span class="formula-code-box">TPD = min( ExtNow / (DTE + 1), RateOpen )</span></p>
+
+      <p>In words, TPD is the smaller of two rates. The first is ExtNow divided by days to expiration plus one, where ExtNow is the current mid premium minus intrinsic value, floored at zero. The second is RateOpen: the opening premium minus intrinsic value at open, floored at zero, divided by the tenor plus one. The plus-one divisors are inclusive because expiration day is a live trading day. <a href="/articles/ppd-premium-per-day/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">PPD, or Premium Per Day</a>, uses the same structure on the full premium, including intrinsic value.</p>
+
+      <p>Under 23x5, the stock price S updates almost around the clock while the option mid, ClsPrm, stays frozen. On in-the-money strikes, the moving S shifts intrinsic value, which is a directional move, and can make ExtNow, and therefore TPD, misleading (Figure 2).</p>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer-box">
+        <p>Disclaimer. This article is educational only, not investment, tax or legal advice. It is not a recommendation to buy or sell any security. Options involve substantial risk, including losses beyond the premium received. Before trading, read the OCC's Characteristics and Risks of Standardized Options <a href="#src-19" style="color:var(--accent);">[19]</a>. This article reflects information available as of November 30, 2026. Rules, trading hours, venue schedules and broker policies may change after publication, so verify current rules with your broker.</p>
+      </div>
+
+      <section class="article-references sources-list" aria-labelledby="refs-h"><h2 id="refs-h">Sources</h2><ul><li class="ref-card" id="src-1"><span class="ref-year">[1]</span><p class="ref-body">Cboe notice 62044: <a href="https://www.cboe.com/notices/content/?id=62044" target="_blank" rel="noopener">https://www.cboe.com/notices/content/?id=62044</a></p></li><li class="ref-card" id="src-2"><span class="ref-year">[2]</span><p class="ref-body">Cboe Equity Options Extended Trading Hours FAQ: <a href="https://www.cboe.com/document/tech-spec/document/technical-specifications/equity-options-extended-trading-hours-faq/" target="_blank" rel="noopener">https://www.cboe.com/document/tech-spec/document/technical-specifications/equity-options-extended-trading-hours-faq/</a></p></li><li class="ref-card" id="src-3"><span class="ref-year">[3]</span><p class="ref-body">SEC Release 34-105569: <a href="https://www.federalregister.gov/d/2026-10951" target="_blank" rel="noopener">https://www.federalregister.gov/d/2026-10951</a></p></li><li class="ref-card" id="src-4"><span class="ref-year">[4]</span><p class="ref-body">NYSE American memo RM-26-09: <a href="https://www.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2026/Extended_Hours_Trading_Options_Market_Makers.pdf" target="_blank" rel="noopener">https://www.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2026/Extended_Hours_Trading_Options_Market_Makers.pdf</a></p></li><li class="ref-card" id="src-5"><span class="ref-year">[5]</span><p class="ref-body">OCC memo 59931: <a href="https://infomemo.theocc.com/infomemos?number=59931" target="_blank" rel="noopener">https://infomemo.theocc.com/infomemos?number=59931</a></p></li><li class="ref-card" id="src-6"><span class="ref-year">[6]</span><p class="ref-body">OCC memo 39744: <a href="https://infomemo.theocc.com/infomemos?number=39744" target="_blank" rel="noopener">https://infomemo.theocc.com/infomemos?number=39744</a></p></li><li class="ref-card" id="src-7"><span class="ref-year">[7]</span><p class="ref-body">OCC memo 59802: <a href="https://infomemo.theocc.com/infomemos?number=59802" target="_blank" rel="noopener">https://infomemo.theocc.com/infomemos?number=59802</a></p></li><li class="ref-card" id="src-8"><span class="ref-year">[8]</span><p class="ref-body">FINRA Rule 2360: <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360" target="_blank" rel="noopener">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a></p></li><li class="ref-card" id="src-9"><span class="ref-year">[9]</span><p class="ref-body">Nasdaq trading hours FAQ: <a href="https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs" target="_blank" rel="noopener">https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs</a></p></li><li class="ref-card" id="src-10"><span class="ref-year">[10]</span><p class="ref-body">Cboe notice 62320 (EDGX expands trading hours): <a href="https://www.cboe.com/notices/content/?id=62320" target="_blank" rel="noopener">https://www.cboe.com/notices/content/?id=62320</a></p></li><li class="ref-card" id="src-11"><span class="ref-year">[11]</span><p class="ref-body">MEMX 23/5 FAQ: <a href="https://info.memxtrading.com/equities-trading-resources/23-5-faq/" target="_blank" rel="noopener">https://info.memxtrading.com/equities-trading-resources/23-5-faq/</a></p></li><li class="ref-card" id="src-12"><span class="ref-year">[12]</span><p class="ref-body">CTA Extended Trading Hours FAQ: <a href="https://www.ctaplan.com/publicdocs/ctaplan/CTA_Extended_Trading_Hours_FAQ.pdf" target="_blank" rel="noopener">https://www.ctaplan.com/publicdocs/ctaplan/CTA_Extended_Trading_Hours_FAQ.pdf</a></p></li><li class="ref-card" id="src-13"><span class="ref-year">[13]</span><p class="ref-body">Federal Register 2026-11038: <a href="https://www.federalregister.gov/d/2026-11038" target="_blank" rel="noopener">https://www.federalregister.gov/d/2026-11038</a></p></li><li class="ref-card" id="src-14"><span class="ref-year">[14]</span><p class="ref-body">Federal Register 2026-24072: <a href="https://www.federalregister.gov/d/2026-24072" target="_blank" rel="noopener">https://www.federalregister.gov/d/2026-24072</a></p></li><li class="ref-card" id="src-15"><span class="ref-year">[15]</span><p class="ref-body">Federal Register 2026-16572 (24X exemptive relief): <a href="https://www.federalregister.gov/d/2026-16572" target="_blank" rel="noopener">https://www.federalregister.gov/d/2026-16572</a></p></li><li class="ref-card" id="src-16"><span class="ref-year">[16]</span><p class="ref-body">SEC Release 34-57163: <a href="https://www.sec.gov/files/rules/sro/occ/2008/34-57163.pdf" target="_blank" rel="noopener">https://www.sec.gov/files/rules/sro/occ/2008/34-57163.pdf</a></p></li><li class="ref-card" id="src-17"><span class="ref-year">[17]</span><p class="ref-body">OIC T+1 conversion: <a href="https://www.optionseducation.org/news/understanding-t-1-conversion" target="_blank" rel="noopener">https://www.optionseducation.org/news/understanding-t-1-conversion</a></p></li><li class="ref-card" id="src-18"><span class="ref-year">[18]</span><p class="ref-body">OIC assignment FAQ: <a href="https://www.optionseducation.org/referencelibrary/faq/options-assignment" target="_blank" rel="noopener">https://www.optionseducation.org/referencelibrary/faq/options-assignment</a></p></li><li class="ref-card" id="src-19"><span class="ref-year">[19]</span><p class="ref-body">OCC Characteristics and Risks of Standardized Options: <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a></p></li><li class="ref-card" id="src-20"><span class="ref-year">[20]</span><p class="ref-body">Schwab, dividend risk: <a href="https://www.schwab.com/learn/story/ex-dividend-dates-understanding-dividend-risk" target="_blank" rel="noopener">https://www.schwab.com/learn/story/ex-dividend-dates-understanding-dividend-risk</a></p></li><li class="ref-card" id="src-21"><span class="ref-year">[21]</span><p class="ref-body">OCC memo 58258: <a href="https://infomemo.theocc.com/infomemos?number=58258" target="_blank" rel="noopener">https://infomemo.theocc.com/infomemos?number=58258</a></p></li><li class="ref-card" id="src-22"><span class="ref-year">[22]</span><p class="ref-body">Cboe Global Trading Hours: <a href="https://www.cboe.com/about/global-trading-hours/" target="_blank" rel="noopener">https://www.cboe.com/about/global-trading-hours/</a></p></li><li class="ref-card" id="src-23"><span class="ref-year">[23]</span><p class="ref-body">NYSE Arca memo RM-26-08: <a href="https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf" target="_blank" rel="noopener">https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf</a></p></li><li class="ref-card" id="src-24"><span class="ref-year">[24]</span><p class="ref-body">Cboe notice 58353 (RUT and RUTW in GTH and Curb): <a href="https://www.cboe.com/notices/content/?id=58353" target="_blank" rel="noopener">https://www.cboe.com/notices/content/?id=58353</a></p></li><li class="ref-card" id="src-25"><span class="ref-year">[25]</span><p class="ref-body">SEC Release 34-105206 (SR-CboeEDGX-2026-019, EDGX overnight session): <a href="https://www.sec.gov/files/rules/sro/cboeedgx/2026/34-105206.pdf" target="_blank" rel="noopener">https://www.sec.gov/files/rules/sro/cboeedgx/2026/34-105206.pdf</a></p></li></ul></section>
+
+      <!-- PDF download -->
+      <div class="pdf-download-wrap">
+        <a href="../../pdfs/23x5-trading-options-sellers-ots-ullu.pdf"
+           class="btn-pdf-download"
+           download
+           aria-label="Download PDF version of this article">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download PDF Version
+        </a>
+        <span class="pdf-download-note">Free · No sign-up required</span>
+      </div>
+
+      <!-- Author card -->
+      <div class="author-card">
+        <p class="author-card-label">About the Author</p>
+        <p class="author-card-name"><a href="https://www.linkedin.com/in/samvishwas/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Sam Vishwas</a></p>
+        <p>Sam Vishwas is the founder of OTS Ullu, a FinTech platform built to help individual investors apply the systematic discipline of an institutional desk — without inheriting the constraints built for someone else's problems. With over a decade of experience in technology and investing, Sam writes to bridge the gap between institutional-grade systems thinking and practical, real-world wealth building.</p>
+        <p>He believes the greatest edge any investor can have is not better information; it is better reasoning about the rules that actually govern their positions.</p>
+      </div>
+
+      <div class="article-meta-section">
+        <h3>Credits</h3>
+        <p>Article illustrations were AI-generated. Figures 1–4 were created by the author for this article.</p>
+      </div>
+
+      <!-- Legal Disclaimer -->
+      <div class="article-meta-section">
+        <h3>Legal Disclaimer</h3>
+        <p>This article is for educational and informational purposes only and does not constitute financial, investment, legal, or tax advice. The views expressed are those of the author and do not necessarily reflect the views of OTS Ullu or its affiliates.</p>
+        <p>Investing in securities involves risk, including the possible loss of principal. Past performance is not indicative of future results. Readers should consult with a qualified financial advisor before making any investment decisions. OTS Ullu and the author are not responsible for any losses or damage resulting from the use of the information in this article.</p>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────── -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <img src="../../assets/img/ots-ullu-mascot.jpeg" alt="" class="footer-mark" aria-hidden="true" />
+        <span class="footer-wordmark">OTS <span class="brand-ullu">Ullu</span></span>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="footerYear"></span> OTS Ullu. All rights reserved. Content may not be reproduced without written permission.</p>
+  </div>
+</footer>
+
+<script src="../../js/feedback-config.js?v=20261130"></script>
+<script src="../../js/feedback.js?v=20261130"></script>
+<script src="../../js/app.js?v=20261130"></script>
+</body>
+</html>
