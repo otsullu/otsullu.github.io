@@ -6,15 +6,15 @@
     "url": "https://www.youtube.com/@otsullu",
     "tagline": "AI-System-Driven Options Income For the Disciplined Investor",
     "subscribers": "104",
-    "totalViews": "7939",
+    "totalViews": "7944",
     "videoCount": "153",
-    "updated": "2026-12-07T21:35:35.864157+00:00"
+    "updated": "2026-12-08T10:30:00.826212+00:00"
   },
   "engagement": {
-    "totalViews": 7854,
-    "totalLikes": 249,
+    "totalViews": 7927,
+    "totalLikes": 251,
     "totalComments": 100,
-    "engagementRate": 4.44,
+    "engagementRate": 4.43,
     "topVideoId": "YAU4Jplof3A",
     "topVideoTitle": "🚨 अदृश्य चोर: भारत में 𝗜𝗻𝗳𝗹𝗮𝘁𝗶𝗼𝗻 (महंगाई) का असली सच 💸",
     "topVideoViews": 424
@@ -76,7 +76,7 @@
       "thumb": "https://i.ytimg.com/vi/tsCkR_cyepc/maxresdefault.jpg",
       "playlist": "indian-radar",
       "lang": "English",
-      "views": "63",
+      "views": "65",
       "likes": "1",
       "comments": "0",
       "published": "2026-12-03",
@@ -652,7 +652,7 @@
       "thumb": "https://i.ytimg.com/vi/UzhLtuRN6Qk/maxresdefault.jpg",
       "playlist": "indian-radar",
       "lang": "English",
-      "views": "18",
+      "views": "19",
       "likes": "2",
       "comments": "1",
       "published": "2026-07-03",
@@ -1828,7 +1828,7 @@
       "thumb": "https://i.ytimg.com/vi/2ofTeTKsg8Q/maxresdefault.jpg",
       "playlist": "indian-radar",
       "lang": "English",
-      "views": "304",
+      "views": "305",
       "likes": "4",
       "comments": "0",
       "published": "2026-04-15",
@@ -1869,6 +1869,30 @@
       "comments": "0",
       "published": "2026-04-09",
       "india": true
+    },
+    {
+      "id": "TGpbCKqJ6qg",
+      "title": "American vs. European Options: The Surprising History",
+      "thumb": "https://i.ytimg.com/vi/TGpbCKqJ6qg/maxresdefault.jpg",
+      "playlist": "wealth-academy",
+      "lang": "English",
+      "views": "26",
+      "likes": "0",
+      "comments": "0",
+      "published": "2026-04-09",
+      "india": false
+    },
+    {
+      "id": "1QMRglIYn-E",
+      "title": "Patching the Market: How Merchants Engineered the Modern Options",
+      "thumb": "https://i.ytimg.com/vi/1QMRglIYn-E/maxresdefault.jpg",
+      "playlist": "wealth-academy",
+      "lang": "English",
+      "views": "43",
+      "likes": "2",
+      "comments": "0",
+      "published": "2026-04-08",
+      "india": false
     }
   ]
 }
