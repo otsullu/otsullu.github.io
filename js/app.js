@@ -134,8 +134,8 @@ const TIMELINE_DATA = [
   },
   {
     date: 'MVP-2 — Roadmap',
-    title: 'Next: Fine-Tune, Logarithmic Scale & Wheel',
-    desc: 'Refine recommendation engine with expanded parameters, replace linear with logarithmic scale, and begin Wheel Strategy integration.',
+    title: 'Next: Wheel Strategy, Directional Bias & More Users',
+    desc: 'Join cash-secured puts and covered calls into one continuous Wheel income cycle, add a Directional Bias layer that brings market trend into every roll decision, and open the platform to more users, each with their own trading consent.',
     live: false,
   },
 ];
