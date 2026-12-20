@@ -93,6 +93,42 @@ const TIMELINE_DATA = [
     date: 'May 2026',
     title: 'MVP-1 Live: Short Covered Call and Short Cash-Secured Put',
     desc: 'Short Covered Call: retain the underlying stock and maximise premium income in minimum time. Short Cash-Secured Put: avoid assignment and collect maximum premium.',
+    live: false,
+  },
+  {
+    date: 'Jun 2026',
+    title: 'Position Detail & Assignment Risk',
+    desc: 'A dedicated page for every open position: scenario tiles, Black-Scholes charts, a "show the math" view behind every figure, an assignment-risk panel on the dashboard, a DTE map, and row-level security on account data.',
+    live: false,
+  },
+  {
+    date: 'Jul 2026',
+    title: 'Roll Chains Rebuilt on Broker Order Numbers',
+    desc: 'Roll chains now follow the broker\'s own order numbers, with no orphaned legs anywhere in the book. Both broker feeds gained crash-safe ETL, a correction layer for broker data errors, real-time balances, and a cash-aware liquidation view.',
+    live: false,
+  },
+  {
+    date: 'Aug – Sep 2026',
+    title: 'P&L Explorer, Premium per Day & CAGR',
+    desc: 'P&L Explorer page added. Premium per day (PPD) and annualised return on capital at stake (CAGR) became the core measures across positions, rolls and daily notifications, with break-even columns throughout.',
+    live: false,
+  },
+  {
+    date: 'Oct 2026',
+    title: 'Live Order Management & AI Market Outlook',
+    desc: 'Orders are now built, previewed, placed, changed and cancelled from inside the platform, and order status and fills reconcile automatically. Also new: a News tab with an AI outlook for covered calls and cash-secured puts, time-bound suppression, and holdings synced with the broker.',
+    live: false,
+  },
+  {
+    date: 'Nov 2026',
+    title: 'Scanners, Heat Maps & Early-Assignment Checks',
+    desc: 'Covered call and cash-secured put scanners with Greeks, company events and one-click sell-to-open. Portfolio heat maps, early-assignment tests using live Treasury rates and dividends, and a new market-data feed. The automatic roll ranking was retired: every roll is now the trader\'s own choice, and each one is recorded as training data.',
+    live: false,
+  },
+  {
+    date: 'Dec 2026',
+    title: 'Chain Efficiency Engine & Roll Action Page',
+    desc: 'Every order is given a severity score before it is placed, based on expiry, roll value, delta at sale and churn. Volatility signals (realised vs implied volatility, skew, term structure) feed the same score. Also new: exit comparison, better-roll alternatives, a daily Scoreboard, a redesigned Position Detail page, a dedicated Roll Action page and a 5-minute health watchdog.',
     live: true,
   },
   {
