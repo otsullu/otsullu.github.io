@@ -1705,6 +1705,48 @@ h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
   margin-bottom: 32px;
 }
 
+/* Collapsible wrapper: summary shows the latest milestone in one line */
+.timeline-collapse { border: 1px solid var(--product-border); border-radius: var(--r-sm); }
+.timeline-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.timeline-summary::-webkit-details-marker { display: none; }
+.timeline-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.timeline-summary-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.timeline-summary-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em;
+  color: var(--accent); font-weight: 600;
+}
+.timeline-summary-title { font-size: 0.95rem; font-weight: 500; color: var(--product-fg); }
+.timeline-summary-line { font-size: 0.82rem; color: var(--product-fg-dim); }
+.timeline-summary-toggle {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em;
+  color: var(--product-fg-muted); white-space: nowrap;
+}
+.timeline-summary:hover .timeline-summary-toggle { color: var(--accent); }
+.timeline-chevron {
+  width: 7px; height: 7px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform 0.2s ease;
+}
+.timeline-collapse[open] .timeline-chevron { transform: rotate(-135deg) translate(-2px, 0); }
+.timeline-collapse .when-open { display: none; }
+.timeline-collapse[open] .when-open { display: inline; }
+.timeline-collapse[open] .when-closed { display: none; }
+.timeline-collapse[open] .timeline-summary { border-bottom: 1px solid var(--product-border); margin-bottom: 28px; }
+.timeline-collapse .timeline { margin: 0 20px 0 20px; }
+@media (max-width: 600px) {
+  .timeline-summary { flex-direction: column; align-items: flex-start; }
+}
+
 .timeline {
   position: relative;
   padding-left: 24px;

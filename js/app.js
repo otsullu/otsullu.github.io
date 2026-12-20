@@ -128,6 +128,7 @@ const TIMELINE_DATA = [
   {
     date: 'Dec 2026',
     title: 'Chain Efficiency Engine & Roll Action Page',
+    summary: 'Every order now gets a severity score before it is placed, and rolls are placed from a new Roll Action page.',
     desc: 'Every order is given a severity score before it is placed, based on expiry, roll value, delta at sale and churn. Volatility signals (realised vs implied volatility, skew, term structure) feed the same score. Also new: exit comparison, better-roll alternatives, a daily Scoreboard, a redesigned Position Detail page, a dedicated Roll Action page and a 5-minute health watchdog.',
     live: true,
   },
@@ -558,6 +559,22 @@ function renderTimeline() {
   }).join('');
 
   container.innerHTML = html;
+
+  const summary = document.getElementById('timelineSummary');
+  const latest = TIMELINE_DATA.find(i => i.live) || TIMELINE_DATA[TIMELINE_DATA.length - 1];
+  if (summary && latest) {
+    summary.innerHTML = `
+      <span class="timeline-summary-main">
+        <span class="timeline-summary-tag"><span class="live-dot"></span>Latest · ${latest.date}</span>
+        <span class="timeline-summary-title">${latest.title}</span>
+        <span class="timeline-summary-line">${latest.summary || latest.desc}</span>
+      </span>
+      <span class="timeline-summary-toggle">
+        <span class="when-closed">Show full timeline</span>
+        <span class="when-open">Hide timeline</span>
+        <span class="timeline-chevron" aria-hidden="true"></span>
+      </span>`;
+  }
 }
 
 /* ── TICKER SHELF ───────────────────────────────────────────────── */
