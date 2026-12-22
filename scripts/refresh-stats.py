@@ -207,28 +207,21 @@ REFRESH_MINUTES = 15
 
 
 def fetch_surveillance(cursor):
-    """What the LATEST monitoring cycle actually refreshed.
+    """What the LATEST FULL monitoring cycle actually refreshed.
 
-    The cycle is anchored on the [mkt].[OptionChain] rows written by the most
-    recent chain run. Rows left over from symbols no longer held, or from
-    earlier runs, are not counted. Market data is written just before the
-    chain, so its window opens 10 minutes earlier.
+    Read from [ops].[SurveillanceCycle], which the chain ETL writes once per
+    run. After the market closes the loop also runs light ticks that refresh a
+    few dozen option rows and no quotes; those are skipped (QuoteRows = 0), so
+    the figure is the last full chain + quote + market sweep, as measured.
     """
-    cursor.execute(f"""
+    cursor.execute("""
         SET NOCOUNT ON;
-        DECLARE @Last DATETIME2 = (SELECT MAX([TimeUpdated]) FROM [mkt].[OptionChain]);
-        DECLARE @Start DATETIME2 = (SELECT MIN([TimeUpdated]) FROM [mkt].[OptionChain]
-                                    WHERE [TimeUpdated] > DATEADD(minute, -{REFRESH_MINUTES}, @Last));
-        SELECT
-            (SELECT COUNT(*) FROM [mkt].[OptionChain] WHERE [TimeUpdated] >= @Start),
-            (SELECT COUNT(DISTINCT [SYM]) FROM [mkt].[OptionChain] WHERE [TimeUpdated] >= @Start),
-            (SELECT COUNT(*) FROM [mkt].[OptionsQuote]
-              WHERE [TimeUpdated] BETWEEN DATEADD(minute, -1, @Start) AND DATEADD(minute, 1, @Last)),
-            (SELECT COUNT(*) FROM [mkt].[MarketData]
-              WHERE [TimeUpdated] BETWEEN DATEADD(minute, -10, @Start) AND DATEADD(minute, 1, @Last)),
-            @Start, @Last
+        SELECT TOP 1 [Symbols], [ChainRows], [QuoteRows], [MarketRows], [CycleEnd]
+        FROM [ops].[SurveillanceCycle]
+        WHERE [QuoteRows] > 0 AND [ChainRows] > 0
+        ORDER BY [CycleEnd] DESC
     """)
-    chain, symbols, quotes, market, cycle_start, cycle_end = cursor.fetchone()
+    symbols, chain, quotes, market, cycle_end = cursor.fetchone()
 
     def fields(table):
         marks = ",".join("?" * len(AUDIT_COLUMNS))

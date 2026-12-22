@@ -1,23 +1,23 @@
 {
   "activity": {
     "underlyings": 27,
-    "tradingDays": 294,
+    "tradingDays": 295,
     "ccPct": 81,
     "cspPct": 19,
     "topUnderlyings": [
       {
         "sym": "TSLA",
         "contracts": 3716,
-        "pct": 32.2
+        "pct": 32.1
       },
       {
         "sym": "SPCX",
-        "contracts": 1391,
+        "contracts": 1394,
         "pct": 12.0
       },
       {
         "sym": "COIN",
-        "contracts": 1309,
+        "contracts": 1311,
         "pct": 11.3
       },
       {
@@ -27,12 +27,12 @@
       },
       {
         "sym": "PLTR",
-        "contracts": 856,
+        "contracts": 860,
         "pct": 7.4
       },
       {
         "sym": "AMZN",
-        "contracts": 575,
+        "contracts": 579,
         "pct": 5.0
       },
       {
@@ -84,64 +84,64 @@
   },
   "surveillance": {
     "symbolsMonitored": 15,
-    "rowsPerCycle": 28089,
+    "rowsPerCycle": 32365,
     "optionFields": 23,
     "stockFields": 23,
-    "dataPointsPerCycle": 646047,
+    "dataPointsPerCycle": 744395,
     "refreshMinutes": 15,
     "dataStreams": 3,
-    "cycleDate": "2026-12-18"
+    "cycleDate": "2026-12-21"
   },
   "dteBands": {
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-21",
     "bands": [
       {
         "key": "fire",
         "name": "FIRE",
         "range": "<6d",
-        "capitalPct": 1.6,
-        "tpdPct": 5.9,
-        "yieldPct": 143.5
+        "capitalPct": 0.5,
+        "tpdPct": 1.6,
+        "yieldPct": 104.5
       },
       {
         "key": "manage",
         "name": "MANAGE",
         "range": "6\u201319d",
-        "capitalPct": 8.4,
-        "tpdPct": 17.0,
+        "capitalPct": 8.1,
+        "tpdPct": 16.8,
         "yieldPct": 60.7
       },
       {
         "key": "harvest",
         "name": "HARVEST",
         "range": "20\u201340d",
-        "capitalPct": 8.3,
-        "tpdPct": 16.3,
-        "yieldPct": 58.2
+        "capitalPct": 10.0,
+        "tpdPct": 20.1,
+        "yieldPct": 58.7
       },
       {
         "key": "ramp",
         "name": "RAMP",
         "range": "41\u201390d",
-        "capitalPct": 13.3,
-        "tpdPct": 16.5,
-        "yieldPct": 33.7
+        "capitalPct": 12.9,
+        "tpdPct": 16.6,
+        "yieldPct": 34.3
       },
       {
         "key": "slow",
         "name": "SLOW",
         "range": "91\u2013180d",
-        "capitalPct": 12.9,
-        "tpdPct": 11.2,
-        "yieldPct": 22.4
+        "capitalPct": 13.0,
+        "tpdPct": 11.5,
+        "yieldPct": 22.6
       },
       {
         "key": "stale",
         "name": "STALE",
         "range": "181\u2013365d",
-        "capitalPct": 38.0,
-        "tpdPct": 25.9,
-        "yieldPct": 17.3
+        "capitalPct": 37.9,
+        "tpdPct": 26.0,
+        "yieldPct": 17.0
       },
       {
         "key": "leap1",
@@ -149,15 +149,15 @@
         "range": "366\u2013547d",
         "capitalPct": 6.9,
         "tpdPct": 3.2,
-        "yieldPct": 11.3
+        "yieldPct": 11.0
       },
       {
         "key": "leap2",
         "name": "LEAP 18\u201324mo",
         "range": "548\u2013730d",
-        "capitalPct": 9.0,
-        "tpdPct": 3.5,
-        "yieldPct": 9.6
+        "capitalPct": 9.2,
+        "tpdPct": 3.8,
+        "yieldPct": 10.0
       },
       {
         "key": "leap3",
@@ -165,10 +165,10 @@
         "range": ">730d",
         "capitalPct": 1.5,
         "tpdPct": 0.5,
-        "yieldPct": 7.6
+        "yieldPct": 7.7
       }
     ],
-    "totalYieldPct": 26.4
+    "totalYieldPct": 25.8
   },
   "dtePhases": [
     {
@@ -333,7 +333,7 @@
         },
         {
           "month": "2026-12",
-          "avgDte": 60,
+          "avgDte": 59,
           "pctIdeal": 70,
           "pctRamp": 15,
           "pctBeyond": 16
@@ -343,10 +343,10 @@
   ],
   "calendar": {
     "start": "2025-06-26",
-    "end": "2026-12-20",
-    "calendarDays": 543,
-    "marketSessions": 374,
-    "tradedDays": 294,
+    "end": "2026-12-21",
+    "calendarDays": 544,
+    "marketSessions": 375,
+    "tradedDays": 295,
     "holidays": [
       "2025-07-04",
       "2025-09-01",
@@ -656,11 +656,12 @@
       "2026-12-14",
       "2026-12-15",
       "2026-12-17",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-21"
     ]
   },
   "meta": {
-    "generatedAt": "2026-12-20T08:58:31Z",
+    "generatedAt": "2026-12-22T05:16:01Z",
     "source": "refresh-stats.py"
   }
 }

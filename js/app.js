@@ -1557,7 +1557,7 @@ function applyStats(s) {
   set('survFields',       v.optionFields != null ? `${v.optionFields} · ${v.stockFields}` : null);
   set('survRefresh',      v.refreshMinutes != null ? v.refreshMinutes + ' min' : null);
   set('survDataStreams',  v.dataStreams);
-  if (v.cycleDate) set('survMeasured', `Measured from the most recent monitoring cycle (${fmtDate(v.cycleDate)}). Rows left over from symbols no longer held are not counted.`);
+  if (v.cycleDate) set('survMeasured', `Measured from the most recent full monitoring cycle (${fmtDate(v.cycleDate)}). Rows left over from symbols no longer held are not counted.`);
 }
 
 function loadStats() {
