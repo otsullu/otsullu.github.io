@@ -1,0 +1,39 @@
+{
+  "episode": "S01E01",
+  "asOf": "2026-12-31",
+  "marketOpen": false,
+  "positions": [
+    {
+      "position": 1,
+      "expiry": "2027-01-22",
+      "strike": "152.50",
+      "contracts": 1,
+      "net": "1900.11",
+      "tpd": "27.61",
+      "stake": "14470.00",
+      "cagr": "100.53",
+      "openPnl": "-400.58"
+    },
+    {
+      "position": 2,
+      "expiry": "2027-01-22",
+      "strike": "149.00",
+      "contracts": 1,
+      "net": "979.71",
+      "tpd": "33.48",
+      "stake": "14470.00",
+      "cagr": "132.46",
+      "openPnl": "-220.58"
+    }
+  ],
+  "realized": [
+    {
+      "position": 1,
+      "amount": "885.40"
+    },
+    {
+      "position": 2,
+      "amount": "0.00"
+    }
+  ]
+}

@@ -75,8 +75,8 @@ def fetch_dte_phases(cursor):
         WITH [cteSrc] AS (
             SELECT FORMAT([OpnDT], 'yyyy-MM')                 AS [Mon],
                    DATEDIFF(day, [OpnDT], [ExprDT])            AS [DTE],
-                   ABS(COALESCE(NULLIF([MtchQty], 0), [RemOpnQty], [OpnQty], 0)) AS [Qty]
-            FROM [trade].[vwOptionTrade]
+                   ABS(COALESCE(NULLIF([MtchQty], 0), [OpnQty], 0)) AS [Qty]
+            FROM [trade].[vwOptionTradePair]
             WHERE [IsShort] = 1
         )
         SELECT [Mon], SUM([Qty]),
@@ -294,8 +294,9 @@ def fetch_dte_bands(conn):
         cur.execute("EXEC sp_set_session_context @key = N'UserRecId', @value = ?", user_id)
         for b in repo.get_dte_bands(conn)["bands"]:
             acc = raw.setdefault(b["key"], {"cptl": 0.0, "tpd_day": 0.0})
-            acc["cptl"]    += b.get("cptl", 0.0)
-            acc["tpd_day"] += b.get("tpd_day", 0.0)
+            # Strict keys: a renamed field must stop the refresh, not publish zeros.
+            acc["cptl"]    += b["stake"]
+            acc["tpd_day"] += b["tpd_day"]
     cur.execute("EXEC sp_set_session_context @key = N'UserRecId', @value = NULL")
 
     # Cross-check: the per-user sums must cover every open short position.
@@ -307,6 +308,8 @@ def fetch_dte_bands(conn):
 
     tot_cptl = sum(max(0.0, raw.get(k, {}).get("cptl", 0.0)) for k, _, _ in DTE_BAND_META)
     tot_tpd  = sum(max(0.0, raw.get(k, {}).get("tpd_day", 0.0)) for k, _, _ in DTE_BAND_META)
+    if not tot_cptl or not tot_tpd:
+        raise RuntimeError("DTE bands: no stake or no TPD found. Nothing was written.")
     bands = []
     for key, name, rng in DTE_BAND_META:
         b = raw.get(key, {})

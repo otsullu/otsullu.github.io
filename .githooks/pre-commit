@@ -9,7 +9,7 @@
 staged=$(git diff --cached --name-only)
 
 # Only act when the shell or hand-authored assets actually changed.
-echo "$staged" | grep -Eq '^(index\.html|css/style\.css|js/app\.js|js/feedback(-config)?\.js)$' || exit 0
+echo "$staged" | grep -Eq '^(index\.html|css/(style|campaign)\.css|js/(app|campaign)\.js|js/feedback(-config)?\.js)$' || exit 0
 
 ts=$(powershell.exe -NoProfile -Command "Get-Date -Format 'MMMM d, yyyy, h:mm tt'" | tr -d '\r')
 ver=$(powershell.exe -NoProfile -Command "Get-Date -Format 'yyyyMMdd'" | tr -d '\r')
@@ -34,9 +34,9 @@ sed -E -i -e "s|(Last updated: ).*P[DS]T|\1${ts} ${abbr}|" index.html
 # privacy, admin), adding ?v= where missing, so no browser keeps a stale copy.
 # pdf.min.js / pdf.worker.min.js are vendored and intentionally left alone;
 # archived v1-v4 snapshots and india.html are not touched.
-pages=$(ls index.html privacy/index.html admin/index.html 2>/dev/null; find articles -name index.html 2>/dev/null)
+pages=$(ls index.html privacy/index.html admin/index.html 2>/dev/null; find articles trading-in-public -name index.html 2>/dev/null)
 sed -E -i \
-  -e "s#(css/style\.css|js/app\.js|js/feedback\.js|js/feedback-config\.js)(\?v=[0-9A-Za-z]+)?\"#\1?v=${ver}\"#g" \
+  -e "s#(css/style\.css|css/campaign\.css|js/app\.js|js/campaign\.js|js/feedback\.js|js/feedback-config\.js)(\?v=[0-9A-Za-z]+)?\"#\1?v=${ver}\"#g" \
   $pages
 
 git add $pages

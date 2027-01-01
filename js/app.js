@@ -196,6 +196,12 @@ const FOUNDER_QUOTES = [
 
 const DISPATCH_DATA = [
   {
+    title: 'Trading Anthropic in Public',
+    excerpt: 'Sam Vishwas is working toward 500 shares of Anthropic with cash-secured puts, and every trade goes on the record: the screens, the reasoning, the doubts, the wins and the losses. Season 1 starts with the December 2026 review.',
+    series: 'Trading in Public · Season 1',
+    url: '/trading-in-public/ant/',
+  },
+  {
     title: '23x5 Overnight Stock Trading: What Options Sellers Need to Know',
     excerpt: 'From December 6, 2026, US stocks trade nearly 23 hours a day, five days a week, but your single-stock and ETF options still don\'t trade overnight. What covered call and cash-secured put sellers need to know about overnight gaps, the expiration evening and assignment, why TPD must be frozen when options aren\'t trading, and a ten-point checklist.',
     series: 'Options Education · Market Structure',
@@ -1487,7 +1493,7 @@ function renderDteBands(db) {
   const note = document.getElementById('dteBandNote');
   if (note && db.asOf) {
     const d = new Date(db.asOf + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    note.textContent = `Open short options grouped by days left to expiry, measured ${d}. Yield is annualized time-decay yield: each group's daily time value on the capital it has at stake, compounded for a year${db.totalYieldPct != null ? ` (${pctTxt(db.totalYieldPct)} across all groups)` : ''}. It is a projection from today's positions, not a realized return, and it does not account for assignments or losses.`;
+    note.textContent = `Open short options grouped by days left to expiry, measured ${d}. Yield is annualized time-decay yield: each group's daily time value on the capital it has at stake, compounded for a year${db.totalYieldPct != null ? ` (${pctTxt(db.totalYieldPct)} across all groups)` : ''}. It is a projection from today's positions, not a realized return, and it does not account for assignments or losses. Since Dec 31, 2026, capital at stake is the strike for an out-of-the-money option and the stock price for an in-the-money one, so these yields are not directly comparable with earlier ones.`;
   }
   shelf.hidden = false;
 }

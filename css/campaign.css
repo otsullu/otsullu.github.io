@@ -1,0 +1,243 @@
+/* ═══════════════════════════════════════════════════════════════════
+   OTS Ullu: "Trading in Public" campaign and episode pages.
+   Loaded after style.css. Status colors are the Wong colorblind-safe
+   palette, and every status also has a text label.
+   ═══════════════════════════════════════════════════════════════════ */
+.cmp-page {
+  --wong-blue: #0072B2;
+  --wong-orange: #E69F00;
+  --wong-green: #009E73;
+  --wong-vermillion: #D55E00;
+}
+.cmp-page > .container { padding-top: 84px; padding-bottom: 80px; }
+/* Text color, not accent: some light-theme accents are too pale to read. */
+.cmp-page a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cmp-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cmp-page .breadcrumb {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 0.8rem; color: var(--fg-secondary);
+}
+.cmp-page .breadcrumb a { text-decoration: none; }
+
+.cmp-page .article-header { max-width: 760px; margin: 32px auto; }
+.cmp-page .article-title {
+  font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.02em; color: var(--fg); margin-bottom: 16px;
+}
+.cmp-page .article-section-heading {
+  font-size: clamp(1.35rem, 3vw, 1.65rem); font-weight: 700; line-height: 1.25;
+  color: var(--fg); margin: 56px 0 20px; padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+}
+
+/* Script text */
+.cmp-text { max-width: 760px; margin: 0 auto; }
+.cmp-text p, .cmp-text li { font-size: clamp(1rem, 2vw, 1.08rem); line-height: 1.75; color: var(--fg); }
+.cmp-text p { margin-bottom: 1.3em; }
+.cmp-text ul:not([class]) { list-style: disc; padding-left: 1.5em; margin-bottom: 1.3em; }
+
+.cmp-table-wrap {
+  overflow-x: auto; margin: 28px 0;
+  border: 1px solid var(--border-strong); border-radius: var(--r-md);
+}
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.cmp-table th, .cmp-table td {
+  padding: 10px 12px; text-align: left; color: var(--fg); border-bottom: 1px solid var(--border);
+}
+.cmp-table th { background: var(--bg-alt); white-space: nowrap; }
+.cmp-table tr:last-child td { border-bottom: 0; }
+
+.cmp-campaign-note { margin: 24px 0; font-size: 0.95rem; color: var(--fg-secondary); }
+
+/* One width for the header, the panels and the footer, so every edge lines up */
+:root { --container-max: 1280px; }
+
+.cmp-h2 {
+  margin: 88px 0 24px; font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 700;
+  line-height: 1.1; letter-spacing: -0.03em; color: var(--fg);
+}
+
+/* ── Scoreboard. Color always means "which position"; plus and minus show profit and loss.
+   Wong hues in a fixed order, checked for color blindness on both surfaces. ── */
+.cmp-page {
+  --p1: #0072B2; --p2: #E69F00; --p3: #009E73; --p4: #D55E00; --p5: #CC79A7; --p0: #8A8A90;
+  --cmp-line: color-mix(in srgb, var(--fg) 10%, transparent);
+  --cmp-surface: #FCFBF9;
+}
+[data-theme="dark"] .cmp-page { --p1: #2B8FD0; --p2: #D08F00; --cmp-surface: #262626; }
+.cmp-page .p0 { background: var(--p0); } .cmp-page .p1 { background: var(--p1); }
+.cmp-page .p2 { background: var(--p2); } .cmp-page .p3 { background: var(--p3); }
+.cmp-page .p4 { background: var(--p4); } .cmp-page .p5 { background: var(--p5); }
+
+.cmp-panel {
+  padding: clamp(24px, 4vw, 52px); border-radius: 28px; color: var(--fg); background: var(--cmp-surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.05);
+}
+[data-theme="dark"] .cmp-panel { box-shadow: none; }
+.cmp-panel h3 { font-size: 0.95rem; font-weight: 500; color: var(--fg-secondary); }
+.cmp-kpi-note { font-size: 0.84rem; line-height: 1.45; color: var(--fg-secondary); }
+.cmp-dot { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; }
+
+.cmp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); align-items: stretch; }
+.cmp-big { margin: 8px 0 12px; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+.cmp-legend { max-width: 320px; margin-top: 32px; font-size: 0.95rem; }
+.cmp-legend li { display: flex; align-items: center; padding: 11px 0; border-top: 1px solid var(--cmp-line); }
+.cmp-legend b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Premium after each trade */
+.cmp-growth { display: flex; gap: clamp(8px, 1.8vw, 22px); min-height: 300px; }
+.cmp-growth li { flex: 1 1 0; min-width: 0; display: flex; }
+.cmp-page .cmp-col { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: center; text-decoration: none; color: var(--fg); }
+/* The label sits outside the flow, so it never changes a column's height. */
+.cmp-rise { position: relative; flex: none; width: 100%; max-width: 64px; }
+.cmp-plot b { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 0.9rem; font-weight: 600; }
+.cmp-plot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; padding-top: 30px; margin-bottom: 10px; border-bottom: 1px solid var(--cmp-line); }
+.cmp-stack {
+  display: flex; flex-direction: column-reverse; gap: 2px; height: 100%;
+  border-radius: 8px 8px 0 0; overflow: hidden; transform-origin: bottom; animation: cmpRise 700ms var(--ease-out) both;
+}
+.cmp-stack i { display: block; min-height: 2px; }
+.cmp-col time { font-size: 0.8rem; color: var(--fg-secondary); }
+.cmp-growth:hover .cmp-stack { opacity: 0.45; }
+.cmp-growth .cmp-col:hover .cmp-stack, .cmp-col:focus-visible .cmp-stack { opacity: 1; }
+.cmp-tip {
+  position: absolute; left: 50%; bottom: 100%; z-index: 2; width: max-content; max-width: 210px; transform: translateX(-50%);
+  padding: 7px 11px; font-size: 0.78rem; line-height: 1.4; border-radius: 9px; pointer-events: none;
+  color: var(--bg); background: var(--fg); opacity: 0; transition: opacity var(--t-fast);
+}
+.cmp-growth li:last-child .cmp-tip { left: auto; right: 0; transform: none; }
+.cmp-growth li:first-child .cmp-tip { left: 0; transform: none; }
+.cmp-col:hover .cmp-tip, .cmp-col:focus-visible .cmp-tip { opacity: 1; }
+@keyframes cmpRise { from { transform: scaleY(0); } }
+
+/* Road to the share goal: solid = owned, tinted = waiting on open puts */
+.cmp-goal {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 28px;
+  margin: clamp(32px, 4vw, 48px) 0; padding: 22px 0;
+  border-top: 1px solid var(--cmp-line); border-bottom: 1px solid var(--cmp-line);
+}
+.cmp-goal h3 b { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); }
+.cmp-goal-bar { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; background: var(--cmp-line); }
+.cmp-goal-bar i { opacity: 0.5; }
+.cmp-goal-bar .cmp-own { opacity: 1; background: var(--fg); }
+
+/* Totals, with one bar per position lined up across the row */
+.cmp-measures { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); grid-template-rows: auto auto auto auto; column-gap: clamp(20px, 3vw, 40px); }
+.cmp-measure { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; }
+.cmp-total { margin: 2px 0 4px; font-size: clamp(1.45rem, 2.5vw, 2.05rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+.cmp-measure ul { margin-top: 24px; }
+.cmp-measure li { height: 72px; padding-top: 14px; border-top: 1px solid var(--cmp-line); }
+.cmp-value { font-size: 0.95rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cmp-name { display: none; }
+.cmp-track { position: relative; display: block; height: 8px; margin-top: 6px; }
+.cmp-track i { position: absolute; left: 0; top: 0; transform-origin: left; height: 100%; min-width: 1px; border-radius: 4px; animation: cmpGrow 700ms var(--ease-out) both; }
+.cmp-page .cmp-track .cmp-loss { background: transparent; border: 2px solid; }
+.cmp-loss.p0 { border-color: var(--p0) !important; } .cmp-loss.p1 { border-color: var(--p1) !important; }
+.cmp-loss.p2 { border-color: var(--p2) !important; } .cmp-loss.p3 { border-color: var(--p3) !important; }
+.cmp-loss.p4 { border-color: var(--p4) !important; } .cmp-loss.p5 { border-color: var(--p5) !important; }
+@keyframes cmpGrow { from { transform: scaleX(0); } }
+.cmp-names li b { display: block; font-size: 0.95rem; font-weight: 600; }
+.cmp-names li > span { padding-left: 20px; font-size: 0.82rem; color: var(--fg-secondary); }
+
+.cmp-foot {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px 32px;
+  margin-top: 20px; padding: 0 4px; font-size: 0.88rem; color: var(--fg-secondary);
+}
+.cmp-foot details { flex: 1 1 320px; max-width: 720px; }
+.cmp-foot summary { cursor: pointer; }
+.cmp-foot p { margin-top: 10px; line-height: 1.6; }
+
+/* ── Screen browser: trades on the left, one screen on the right (js/campaign.js) ── */
+.cmp-browser { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+.cmp-tree { position: sticky; top: 84px; max-height: calc(100vh - 108px); overflow-y: auto; scrollbar-width: thin; }
+.cmp-tree details { border-bottom: 1px solid var(--border); }
+.cmp-tree summary {
+  display: grid; grid-template-columns: 96px 1fr 10px; align-items: center; gap: 10px;
+  padding: 13px 6px; cursor: pointer; list-style: none; font-size: 0.9rem; color: var(--fg);
+}
+.cmp-tree summary::-webkit-details-marker { display: none; }
+.cmp-tree summary::after {
+  content: ''; width: 6px; height: 6px; transform: rotate(-45deg); transition: transform var(--t-fast);
+  border-right: 1.5px solid var(--fg-secondary); border-bottom: 1.5px solid var(--fg-secondary);
+}
+.cmp-tree details[open] summary::after { transform: rotate(45deg); }
+.cmp-day { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-act { font-size: 0.84rem; line-height: 1.35; color: var(--fg-secondary); }
+.cmp-tree summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+.cmp-tree ul { padding-bottom: 14px; }
+.cmp-page .cmp-tree a {
+  display: grid; grid-template-columns: 34px 1fr; padding: 7px 10px; border-radius: 9px;
+  font-size: 0.86rem; line-height: 1.35; color: var(--fg-secondary); text-decoration: none;
+}
+.cmp-tree a span { font-variant-numeric: tabular-nums; opacity: 0.65; }
+.cmp-page .cmp-tree a:hover { color: var(--fg); }
+.cmp-page .cmp-tree a[aria-current] { color: var(--bg); background: var(--fg); font-weight: 500; }
+
+.cmp-view { position: relative; min-width: 0; scroll-margin-top: 84px; }
+.cmp-controls:not([hidden]) { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 8px; }
+.cmp-count { margin-right: 6px; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--fg-secondary); }
+.cmp-controls button {
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0; cursor: pointer;
+  color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); border: 0; border-radius: 50%;
+}
+.cmp-controls button:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.cmp-controls button:disabled { opacity: 0.35; cursor: default; }
+.cmp-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmp-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.cmp-card { margin-bottom: 64px; color: var(--fg); scroll-margin-top: 90px; }
+.cmp-card h3 { padding-right: 180px; font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.cmp-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 0.9rem; color: var(--fg-secondary); }
+.cmp-later { margin-top: 16px; padding-left: 14px; line-height: 1.6; border-left: 3px solid var(--wong-blue); }
+.cmp-shots { display: grid; gap: 40px; margin-top: 22px; }
+.cmp-shot { margin: 0; min-width: 0; scroll-margin-top: 90px; }
+.cmp-shot figcaption { margin-bottom: 8px; font-size: 0.8rem; overflow-wrap: anywhere; }
+.cmp-page .cmp-shot figcaption a { color: var(--fg-secondary); text-decoration: none; }
+.cmp-page .cmp-shot figcaption a:hover { color: var(--fg); text-decoration: underline; }
+.cmp-shot img {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 18px 50px rgba(0,0,0,0.10);
+}
+.cmp-notes { margin-top: 20px; padding-left: 14px; border-left: 3px solid var(--wong-vermillion); }
+.cmp-notes li { font-size: 0.88rem; line-height: 1.55; color: var(--fg-secondary); }
+.cmp-notes li + li { margin-top: 6px; }
+.cmp-aside { margin-top: 28px; font-size: 0.82rem; color: var(--fg-secondary); }
+.cmp-episodes li { padding: 16px 0; border-top: 1px solid var(--border-strong); }
+
+.cmp-browser.is-on .cmp-card:not(.is-current),
+.cmp-browser.is-on .cmp-shot:not(.is-current) { display: none; }
+.cmp-browser.is-on .cmp-card { margin: 0; }
+
+@media (max-width: 860px) {
+  .cmp-h2 { margin-top: 64px; }
+  .cmp-hero { grid-template-columns: minmax(0, 1fr); }
+  .cmp-legend { max-width: none; }
+  .cmp-growth { min-height: 240px; }
+  .cmp-goal { grid-template-columns: minmax(0, 1fr); }
+  .cmp-measures { grid-template-columns: 1fr 1fr; grid-template-rows: none; row-gap: 36px; }
+  .cmp-measure { display: block; }
+  .cmp-names { grid-column: 1 / -1; }
+  .cmp-names ul { display: none; }
+  .cmp-measure ul { margin-top: 14px; }
+  .cmp-measure li { height: auto; padding: 10px 0; }
+  .cmp-name { display: block; font-size: 0.8rem; color: var(--fg-secondary); }
+  .cmp-browser { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cmp-tree { position: static; max-height: none; }
+  .cmp-controls:not([hidden]) { position: static; justify-content: flex-end; margin-bottom: 14px; }
+  .cmp-count { margin-right: auto; }
+  .cmp-card h3 { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cmp-stack, .cmp-track i { animation: none; } }
+.cmp-growth time { white-space: nowrap; }
+@media (max-width: 359px) { .cmp-growth time { font-size: 0.72rem; } }
+.cmp-zoom { display: none; }
+@media (max-width: 860px), (pointer: coarse) {
+  .cmp-zoom { display: block; margin-top: 10px; text-align: center; font-size: 0.82rem; color: var(--fg-secondary); }
+  .cmp-page .cmp-shot > a { text-decoration: none; border: 0; }
+}
+.cmp-asof { font-size: 0.88rem; color: var(--fg-secondary); }
+.cmp-panel .cmp-asof { margin-bottom: 24px; }
+.cmp-foot .cmp-download { margin-top: 0; }
+.cmp-download span { display: block; font-size: 0.8rem; }
+.cmp-put { white-space: nowrap; }
+@media (max-width: 1020px) { .cmp-names li b { font-size: 0.78rem; white-space: nowrap; } .cmp-names .cmp-dot { margin-right: 6px; } .cmp-names li > span { padding-left: 16px; } }
+@media (max-width: 480px) { .cmp-name .cmp-put { display: block; } }

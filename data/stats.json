@@ -1,33 +1,33 @@
 {
   "activity": {
-    "underlyings": 27,
-    "tradingDays": 295,
+    "underlyings": 29,
+    "tradingDays": 302,
     "ccPct": 81,
     "cspPct": 19,
     "topUnderlyings": [
       {
         "sym": "TSLA",
-        "contracts": 3716,
-        "pct": 32.1
+        "contracts": 3722,
+        "pct": 32.0
       },
       {
         "sym": "SPCX",
-        "contracts": 1394,
-        "pct": 12.0
+        "contracts": 1431,
+        "pct": 12.3
       },
       {
         "sym": "COIN",
-        "contracts": 1311,
+        "contracts": 1319,
         "pct": 11.3
       },
       {
         "sym": "NVDA",
-        "contracts": 1241,
+        "contracts": 1243,
         "pct": 10.7
       },
       {
         "sym": "PLTR",
-        "contracts": 860,
+        "contracts": 861,
         "pct": 7.4
       },
       {
@@ -77,98 +77,98 @@
       },
       {
         "sym": "GOOG",
-        "contracts": 77,
+        "contracts": 79,
         "pct": 0.7
       }
     ]
   },
   "surveillance": {
-    "symbolsMonitored": 15,
-    "rowsPerCycle": 32365,
+    "symbolsMonitored": 19,
+    "rowsPerCycle": 34610,
     "optionFields": 23,
     "stockFields": 23,
-    "dataPointsPerCycle": 744395,
+    "dataPointsPerCycle": 796030,
     "refreshMinutes": 15,
     "dataStreams": 3,
-    "cycleDate": "2026-12-21"
+    "cycleDate": "2026-12-31"
   },
   "dteBands": {
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-31",
     "bands": [
       {
         "key": "fire",
         "name": "FIRE",
         "range": "<6d",
-        "capitalPct": 0.5,
-        "tpdPct": 1.6,
-        "yieldPct": 104.5
+        "capitalPct": 0.0,
+        "tpdPct": 0.0,
+        "yieldPct": null
       },
       {
         "key": "manage",
         "name": "MANAGE",
         "range": "6\u201319d",
         "capitalPct": 8.1,
-        "tpdPct": 16.8,
-        "yieldPct": 60.7
+        "tpdPct": 17.0,
+        "yieldPct": 49.1
       },
       {
         "key": "harvest",
         "name": "HARVEST",
         "range": "20\u201340d",
-        "capitalPct": 10.0,
-        "tpdPct": 20.1,
-        "yieldPct": 58.7
+        "capitalPct": 9.1,
+        "tpdPct": 19.9,
+        "yieldPct": 52.4
       },
       {
         "key": "ramp",
         "name": "RAMP",
         "range": "41\u201390d",
-        "capitalPct": 12.9,
-        "tpdPct": 16.6,
-        "yieldPct": 34.3
+        "capitalPct": 13.8,
+        "tpdPct": 18.7,
+        "yieldPct": 29.6
       },
       {
         "key": "slow",
         "name": "SLOW",
         "range": "91\u2013180d",
-        "capitalPct": 13.0,
-        "tpdPct": 11.5,
-        "yieldPct": 22.6
+        "capitalPct": 13.1,
+        "tpdPct": 11.8,
+        "yieldPct": 18.8
       },
       {
         "key": "stale",
         "name": "STALE",
         "range": "181\u2013365d",
-        "capitalPct": 37.9,
-        "tpdPct": 26.0,
-        "yieldPct": 17.0
+        "capitalPct": 36.2,
+        "tpdPct": 25.2,
+        "yieldPct": 14.3
       },
       {
         "key": "leap1",
         "name": "LEAP 12\u201318mo",
         "range": "366\u2013547d",
-        "capitalPct": 6.9,
-        "tpdPct": 3.2,
-        "yieldPct": 11.0
+        "capitalPct": 8.4,
+        "tpdPct": 3.1,
+        "yieldPct": 7.3
       },
       {
         "key": "leap2",
         "name": "LEAP 18\u201324mo",
         "range": "548\u2013730d",
-        "capitalPct": 9.2,
-        "tpdPct": 3.8,
-        "yieldPct": 10.0
+        "capitalPct": 9.3,
+        "tpdPct": 3.9,
+        "yieldPct": 8.3
       },
       {
         "key": "leap3",
         "name": "LEAP >24mo",
         "range": ">730d",
-        "capitalPct": 1.5,
+        "capitalPct": 2.1,
         "tpdPct": 0.5,
-        "yieldPct": 7.7
+        "yieldPct": 4.7
       }
     ],
-    "totalYieldPct": 25.8
+    "totalYieldPct": 21.1
   },
   "dtePhases": [
     {
@@ -305,9 +305,9 @@
       "label": "Short-dated again",
       "from": "2026-09",
       "to": "2026-12",
-      "avgDte": 54,
+      "avgDte": 53,
       "pctUpTo30": 71,
-      "pctOver90": 13,
+      "pctOver90": 12,
       "pctIdeal": 80,
       "months": [
         {
@@ -333,20 +333,20 @@
         },
         {
           "month": "2026-12",
-          "avgDte": 59,
-          "pctIdeal": 70,
+          "avgDte": 54,
+          "pctIdeal": 72,
           "pctRamp": 15,
-          "pctBeyond": 16
+          "pctBeyond": 12
         }
       ]
     }
   ],
   "calendar": {
     "start": "2025-06-26",
-    "end": "2026-12-21",
-    "calendarDays": 544,
-    "marketSessions": 375,
-    "tradedDays": 295,
+    "end": "2026-12-31",
+    "calendarDays": 554,
+    "marketSessions": 382,
+    "tradedDays": 302,
     "holidays": [
       "2025-07-04",
       "2025-09-01",
@@ -360,7 +360,8 @@
       "2026-06-19",
       "2026-07-03",
       "2026-09-07",
-      "2026-11-26"
+      "2026-11-26",
+      "2026-12-25"
     ],
     "tradedDates": [
       "2025-06-26",
@@ -657,11 +658,18 @@
       "2026-12-15",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
     ]
   },
   "meta": {
-    "generatedAt": "2026-12-22T05:16:01Z",
+    "generatedAt": "2027-01-01T01:44:06Z",
     "source": "refresh-stats.py"
   }
 }

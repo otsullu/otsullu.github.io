@@ -1,0 +1,60 @@
+<main id="main-content" class="cmp-page">
+  <div class="container">
+    <div class="breadcrumb-row">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="{{campaignUrl}}" aria-current="page">{{campaignTitle}}</a>
+      </nav>
+      <button type="button" class="pdf-share-btn article-share-btn" data-share-url="https://otsullu.com{{url}}"
+              title="Copy a shareable link to this page" aria-label="Copy a shareable link to this page">
+        <span class="pdf-share-label">Copy link</span>
+      </button>
+    </div>
+
+    <header class="article-header">
+      <h1 class="article-title">{{title}}</h1>
+    </header>
+    <section class="cmp-text" id="introduction" aria-label="Introduction">
+{{intro}}
+    </section>
+
+    <section id="scoreboard" aria-labelledby="scoreboard-h">
+      <h2 class="cmp-h2" id="scoreboard-h">Scoreboard</h2>
+      <div class="cmp-panel">
+{{scoreboard}}
+{{measures}}
+      </div>
+      <div class="cmp-foot">
+        <details>
+          <summary>About these numbers</summary>
+          <p>Net premium and shares come from the transactions file. {{profitNote}} The other figures were recorded by the platform when Episode {{measuresEpisode}} was published, and they stay fixed until the next episode.</p>
+          <p>TPD (Time Per Day) is the time value the open puts earn per calendar day. CAGR is the annual rate if that daily rate kept compounding for a year on the amount at stake. It is not an expected return, and it does not include the unrealized profit or loss. A hollow bar is a loss.</p>
+          <p>In the transactions file, StatusAfterRow shows the status of the position right after that row, not its status today.</p>
+        </details>
+        <p class="cmp-download"><a href="{{csvUrl}}" download>Download transactions (CSV)</a><span>{{csvAsOf}}</span></p>
+      </div>
+    </section>
+
+    <section id="timeline" aria-labelledby="timeline-h">
+      <h2 class="cmp-h2" id="timeline-h">Every trade</h2>
+      <div class="cmp-browser">
+        <nav class="cmp-tree" aria-label="Screens by trade, newest first">{{tree}}</nav>
+        <div class="cmp-view">
+          <div class="cmp-controls" hidden>
+            <span class="cmp-count" aria-live="polite"></span>
+            <button type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+{{cards}}
+        </div>
+      </div>
+      <p class="cmp-aside">{{campaignNote}}</p>
+    </section>
+
+    <section id="episodes" aria-labelledby="episodes-h">
+      <h2 class="cmp-h2" id="episodes-h">Episodes</h2>
+      <ul class="cmp-episodes">{{episodes}}</ul>
+    </section>
+  </div>
+</main>

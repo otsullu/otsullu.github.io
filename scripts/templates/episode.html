@@ -1,0 +1,26 @@
+<main id="main-content" class="cmp-page">
+  <div class="container">
+    <div class="breadcrumb-row">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="{{campaignUrl}}">{{campaignTitle}}</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="{{url}}" aria-current="page">{{title}}</a>
+      </nav>
+      <button type="button" class="pdf-share-btn article-share-btn" data-share-url="https://otsullu.com{{url}}"
+              title="Copy a shareable link to this page" aria-label="Copy a shareable link to this page">
+        <span class="pdf-share-label">Copy link</span>
+      </button>
+    </div>
+
+    <header class="article-header">
+      <h1 class="article-title">{{title}}</h1>
+{{openingLink}}    </header>
+    <article class="article-body cmp-text">
+{{body}}
+      <p class="cmp-campaign-note">{{campaignNote}}</p>
+      <p><a href="{{campaignUrl}}#timeline">See every trade and its screens on the campaign page.</a></p>
+    </article>
+  </div>
+</main>

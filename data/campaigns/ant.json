@@ -1,0 +1,41 @@
+{
+  "symbol": "ANT",
+  "slug": "ant",
+  "title": "Trading Anthropic in Public",
+  "description": "Every cash-secured put on the way to 500 shares of Anthropic, with the screens, the reasoning and the results.",
+  "startDate": "2026-12-08",
+  "goalShares": 500,
+  "intro": "Anthropic went public on November 19, 2026, at $83 a share. Sam Vishwas did not buy at the IPO. Instead, he set a goal: own 500 shares, and get paid while he waits, by selling cash-secured puts. Every trade is here, with real money: the screens, the reasoning, the wins and the losses. This is education, not investment advice.",
+  "shareImageAlt": "Trading Anthropic in Public. Real money. Every trade shown. Goal: 500 shares.",
+  "openingFile": "Publish/ANT_S01_00_Series-Introduction.md",
+  "openingEpisode": "S01E01",
+  "campaignNoteCode": "P",
+  "episodes": [
+    {
+      "id": "S01E01",
+      "script": "Publish/ANT_S01E01_2026-12_December-Review.md",
+      "notes": "ANT_Platform-Notes_5229-5392.md",
+      "published": "2026-12-31",
+      "description": "Season 1, Episode 1 of Trading Anthropic in Public: the December 2026 monthly review."
+    }
+  ],
+  "cards": [
+    { "key": "order-1240", "order": "1240", "episode": "S01E01", "folder": "2026-12-08-001", "annotations": [] },
+    { "key": "order-1290", "order": "1290", "episode": "S01E01", "folder": "2026-12-14-001", "annotations": [] },
+    { "key": "order-1335", "order": "1335", "episode": "S01E01", "folder": "2026-12-23-001", "annotations": [] },
+    { "key": "order-1341", "order": "1341", "episode": "S01E01", "folder": "2026-12-28-001", "annotations": [] },
+    { "key": "order-1357", "order": "1357", "episode": "S01E01", "folder": "2026-12-29-001", "annotations": [] }
+  ],
+  "noteValues": {
+    "ANT_2026-12-09_006_PositionDetail-ChainWaterfall.PNG": { "value": "$101.96" },
+    "ANT_2026-12-14_001_PositionDetail-ChainWaterfall.PNG": { "value": "$231.96" },
+    "ANT_2026-12-08_002_OrderTicket.PNG": { "true mid": "2.775" },
+    "ANT_2026-12-08_003_OrderPreview.PNG": { "true mid": "2.775" },
+    "ANT_2026-12-14_004_RollTicket.PNG": { "true mid": "0.475" },
+    "ANT_2026-12-14_005_RollPreview.PNG": { "true mid": "0.475" }
+  },
+  "expectedTotals": [
+    { "chain": "5229", "throughOrder": "1341", "net": "1900.11" },
+    { "chain": "5424", "throughOrder": "1357", "net": "979.71" }
+  ]
+}

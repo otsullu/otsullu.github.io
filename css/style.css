@@ -4199,3 +4199,25 @@ form.fb-reply-box { display: block; }
 @media print {
   .fb-article, .fb-slot, .fb-overlay, .fb-toast, .fb-site-stats, .pdf-modal-feedback { display: none !important; }
 }
+
+/* ── CAMPAIGN FEATURE (home tab) ────────────────────────────────── */
+/* Always dark, so the campaign image blends into the card in both themes. */
+.campaign-feature { padding: 24px 0 8px; }
+.campaign-feature-card {
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: center;
+  overflow: hidden; border-radius: 24px; color: #F5F5F7; background: #02040C; text-decoration: none;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.18); transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.campaign-feature-card:hover { transform: translateY(-2px); box-shadow: 0 24px 60px rgba(0,0,0,0.26); }
+.campaign-feature-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.campaign-feature-card img { display: block; width: 100%; height: auto; }
+.campaign-feature-text { padding: 28px 36px 28px 28px; }
+.campaign-feature-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC20E; }
+.campaign-feature-text h2 { margin: 10px 0 12px; font-size: clamp(1.45rem, 2.3vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.campaign-feature-label + h2 + p { font-size: 0.95rem; line-height: 1.55; color: #C7CAD3; }
+.campaign-feature-btn { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; color: #0A0A0A; background: #FFC20E; }
+@media (max-width: 860px) {
+  .campaign-feature-card { grid-template-columns: minmax(0, 1fr); border-radius: 20px; }
+  .campaign-feature-text { padding: 20px 22px 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .campaign-feature-card, .campaign-feature-card:hover { transform: none; transition: none; } }
