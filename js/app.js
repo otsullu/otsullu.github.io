@@ -1466,7 +1466,7 @@ function renderDteBands(db) {
   const leapCap  = sum(['leap1', 'leap2', 'leap3'], 'capitalPct');
   const leapTpd  = sum(['leap1', 'leap2', 'leap3'], 'tpdPct');
   const lead = document.getElementById('dteBandLead');
-  if (lead) lead.innerHTML = `Options with <b>40 days or less</b> to expiry hold <b>${r0(shortCap)}%</b> of the capital at stake and earn <b>${r0(shortTpd)}%</b> of the daily time value. Options more than a year out hold <b>${r0(leapCap)}%</b> and earn <b>${r0(leapTpd)}%</b>.`;
+  if (lead) lead.innerHTML = `Options with <b>40 days or less</b> to expiry hold <b>${r0(shortCap)}%</b> of the Stake and earn <b>${r0(shortTpd)}%</b> of the daily time value. Options more than a year out hold <b>${r0(leapCap)}%</b> and earn <b>${r0(leapTpd)}%</b>.`;
 
   const seg = (b, f) => {
     const w = b[f] || 0;
@@ -1475,7 +1475,7 @@ function renderDteBands(db) {
   };
   const flow = document.getElementById('dteFlow');
   if (flow) flow.innerHTML = `
-    <div class="dte-flow-row"><span class="dte-flow-lbl">Share of capital at stake</span><div class="dte-flow-bar">${bands.map(b => seg(b, 'capitalPct')).join('')}</div></div>
+    <div class="dte-flow-row"><span class="dte-flow-lbl">Share of Stake</span><div class="dte-flow-bar">${bands.map(b => seg(b, 'capitalPct')).join('')}</div></div>
     <div class="dte-flow-row"><span class="dte-flow-lbl">Share of daily time value</span><div class="dte-flow-bar">${bands.map(b => seg(b, 'tpdPct')).join('')}</div></div>`;
 
   const grid = document.getElementById('dteBands');
@@ -1485,7 +1485,7 @@ function renderDteBands(db) {
     <div class="dte-band dte-band--${t}">
       <div class="dte-band-head"><span class="dte-band-name">${b.name}</span><span class="dte-band-range">${b.range}</span></div>
       <span class="dte-band-yield">${pctTxt(b.yieldPct)}<small> yield</small></span>
-      <span class="dte-band-sub">${b.capitalPct}% of capital · ${b.tpdPct}% of time value</span>
+      <span class="dte-band-sub">${b.capitalPct}% of Stake · ${b.tpdPct}% of time value</span>
       <span class="dte-band-tag">${DTE_TIER_LABEL[t]}</span>
     </div>`;
   }).join('');
@@ -1493,7 +1493,7 @@ function renderDteBands(db) {
   const note = document.getElementById('dteBandNote');
   if (note && db.asOf) {
     const d = new Date(db.asOf + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    note.textContent = `Open short options grouped by days left to expiry, measured ${d}. Yield is annualized time-decay yield: each group's daily time value on the capital it has at stake, compounded for a year${db.totalYieldPct != null ? ` (${pctTxt(db.totalYieldPct)} across all groups)` : ''}. It is a projection from today's positions, not a realized return, and it does not account for assignments or losses. Since Dec 31, 2026, capital at stake is the strike for an out-of-the-money option and the stock price for an in-the-money one, so these yields are not directly comparable with earlier ones.`;
+    note.textContent = `Open short options grouped by days left to expiry, measured ${d}. Yield is annualized time-decay yield: each group's daily time value on its Stake, compounded for a year${db.totalYieldPct != null ? ` (${pctTxt(db.totalYieldPct)} across all groups)` : ''}. It is a projection from today's positions, not a realized return, and it does not account for assignments or losses. Stake (formerly Capital at Stake) has a new definition since Dec 31, 2026: for a put, the lower of the strike and the stock price; for a covered call, the higher of the two. These yields are therefore not directly comparable with earlier ones.`;
   }
   shelf.hidden = false;
 }
