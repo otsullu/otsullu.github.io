@@ -169,23 +169,24 @@ def fetch_activity(cursor):
     is public. Exceptions chosen by the owner: per-ticker contract counts with
     their share (2026-11-16), total trades and total contracts (2027-01-01).
 
-    A trade is one order. A roll is one order with two legs, so it counts as
-    one trade, while both legs count as contracts. Order numbers are unique
-    only within an account.
+    Total trades and total contracts use the owner's queries on every record in
+    [trade].[OptionsTransaction]: opens, closes, each leg of a roll, expirations
+    and assignments. The strategy split and the per-ticker counts below leave
+    out expirations and assignments (TRADED_ONLY).
     """
     cursor.execute(f"""
         SELECT COUNT(DISTINCT [SYM]),
                COUNT(DISTINCT [TransactionDate]),
                SUM(CASE WHEN [OT] = 'C' THEN ABS([Quantity]) ELSE 0 END),
-               SUM(ABS([Quantity])),
-               COUNT(DISTINCT CONCAT([AcNum], '|', [OrdNum])),
-               SUM(CASE WHEN ISNULL([OrdNum], '') = '' THEN 1 ELSE 0 END)
+               SUM(ABS([Quantity]))
         FROM [trade].[vwOptionsTransaction]
         WHERE {TRADED_ONLY}
     """)
-    underlyings, trading_days, cc, total, trades, no_order = cursor.fetchone()
-    if no_order:
-        raise RuntimeError(f"{no_order} trade record(s) have no order number, so trades cannot be counted. Nothing was written.")
+    underlyings, trading_days, cc, total = cursor.fetchone()
+    cursor.execute("select count(*) FROM [trade].[OptionsTransaction]")
+    trades = cursor.fetchone()[0]
+    cursor.execute("select sum(abs([Quantity])) as [ContractCount] FROM [trade].[OptionsTransaction]")
+    contracts = cursor.fetchone()[0]
     cc_pct = round(cc * 100 / total) if total else 0
 
     # Contracts traded per ticker and share of all contracts traded.
@@ -202,7 +203,7 @@ def fetch_activity(cursor):
         "underlyings":    int(underlyings),
         "tradingDays":    int(trading_days),
         "trades":         int(trades),
-        "contracts":      int(total or 0),
+        "contracts":      int(contracts or 0),
         "ccPct":          cc_pct,
         "cspPct":         100 - cc_pct if total else 0,
         "topUnderlyings": top,

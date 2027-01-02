@@ -2,8 +2,8 @@
   "activity": {
     "underlyings": 29,
     "tradingDays": 302,
-    "trades": 2771,
-    "contracts": 11644,
+    "trades": 5438,
+    "contracts": 11796,
     "ccPct": 81,
     "cspPct": 19,
     "topUnderlyings": [
