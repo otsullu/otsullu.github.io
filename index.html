@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20270101" />
+  <link rel="stylesheet" href="css/style.css?v=20270101b" />
   <script>
   (function(){
     try {
@@ -595,12 +595,14 @@
           </div>
         </div>
         <div class="velocity-stats">
+          <div class="vel-stat"><span class="vel-num" id="velTrades">2,771</span><span class="vel-label">Trades<br/>to date</span></div>
+          <div class="vel-stat"><span class="vel-num" id="velContracts">11,644</span><span class="vel-label">Contracts<br/>traded</span></div>
           <div class="vel-stat"><span class="vel-num" id="velTradingDays">302</span><span class="vel-label">Days traded<br/>in operation</span></div>
           <div class="vel-stat"><span class="vel-num" id="velSymbols">19</span><span class="vel-label">Symbols<br/>under watch</span></div>
           <div class="vel-stat"><span class="vel-num" id="velOptionFields">23</span><span class="vel-label">Data fields per<br/>option contract</span></div>
           <div class="vel-stat"><span class="vel-num">0</span><span class="vel-label">Spreadsheets<br/>still in use</span></div>
         </div>
-        <p class="velocity-meta">These figures reflect historical trading activity and do not update in real time. Data last refreshed <span id="statsRefreshedAt">—</span>.</p>
+        <p class="velocity-meta">A trade is one order. A roll is one trade, and both of its legs count as contracts. Expirations and assignments are not counted. These figures reflect historical trading activity and do not update in real time. Data last refreshed <span id="statsRefreshedAt">—</span>.</p>
       </div>
 
       <!-- Trading Calendar Heatmap (built from data/stats.json calendar; numbers below are fallbacks) -->
@@ -938,7 +940,7 @@
 
     <button class="footer-disclosures-btn" onclick="openRiskModal()">Disclosures &amp; Risk</button>
 
-    <p class="footer-copy">&copy; <span id="footerYear"></span> OTS Ullu. All rights reserved. Content may not be reproduced without written permission. &nbsp;·&nbsp; <a href="privacy/" style="color:inherit">Privacy</a> &nbsp;·&nbsp; Last updated: January 1, 2027, 10:24 PM PST<span class="fb-site-stats" id="fbSiteStats" hidden> &nbsp;·&nbsp; <span class="fb-site-stats-n"></span></span></p>
+    <p class="footer-copy">&copy; <span id="footerYear"></span> OTS Ullu. All rights reserved. Content may not be reproduced without written permission. &nbsp;·&nbsp; <a href="privacy/" style="color:inherit">Privacy</a> &nbsp;·&nbsp; Last updated: January 1, 2027, 10:32 PM PST<span class="fb-site-stats" id="fbSiteStats" hidden> &nbsp;·&nbsp; <span class="fb-site-stats-n"></span></span></p>
   </div>
 </footer>
 
@@ -948,9 +950,9 @@
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'js/pdf.worker.min.js?v=20260529';
   }
 </script>
-<script src="js/feedback-config.js?v=20270101"></script>
-<script src="js/feedback.js?v=20270101"></script>
-<script src="js/app.js?v=20270101"></script>
+<script src="js/feedback-config.js?v=20270101b"></script>
+<script src="js/feedback.js?v=20270101b"></script>
+<script src="js/app.js?v=20270101b"></script>
 <script>
 /* ── TAB SWITCHING ──────────────────────────────────────────────── */
 function switchTab(panelId) {

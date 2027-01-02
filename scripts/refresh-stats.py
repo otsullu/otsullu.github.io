@@ -165,19 +165,27 @@ TRADED_ONLY = ("NOT ([Action] LIKE 'Option Expired%' OR [Action] LIKE 'Option As
 def fetch_activity(cursor):
     """Trading activity, published only as counts of days/symbols and percentages.
 
-    PRIVACY: never add dollar amounts, total contract or transaction counts or
-    account counts here. data/stats.json is public. The one exception, chosen
-    by the owner on 2026-11-16: per-ticker contract counts with their share.
+    PRIVACY: never add dollar amounts or account counts here. data/stats.json
+    is public. Exceptions chosen by the owner: per-ticker contract counts with
+    their share (2026-11-16), total trades and total contracts (2027-01-01).
+
+    A trade is one order. A roll is one order with two legs, so it counts as
+    one trade, while both legs count as contracts. Order numbers are unique
+    only within an account.
     """
     cursor.execute(f"""
         SELECT COUNT(DISTINCT [SYM]),
                COUNT(DISTINCT [TransactionDate]),
                SUM(CASE WHEN [OT] = 'C' THEN ABS([Quantity]) ELSE 0 END),
-               SUM(ABS([Quantity]))
+               SUM(ABS([Quantity])),
+               COUNT(DISTINCT CONCAT([AcNum], '|', [OrdNum])),
+               SUM(CASE WHEN ISNULL([OrdNum], '') = '' THEN 1 ELSE 0 END)
         FROM [trade].[vwOptionsTransaction]
         WHERE {TRADED_ONLY}
     """)
-    underlyings, trading_days, cc, total = cursor.fetchone()
+    underlyings, trading_days, cc, total, trades, no_order = cursor.fetchone()
+    if no_order:
+        raise RuntimeError(f"{no_order} trade record(s) have no order number, so trades cannot be counted. Nothing was written.")
     cc_pct = round(cc * 100 / total) if total else 0
 
     # Contracts traded per ticker and share of all contracts traded.
@@ -193,6 +201,8 @@ def fetch_activity(cursor):
     return {
         "underlyings":    int(underlyings),
         "tradingDays":    int(trading_days),
+        "trades":         int(trades),
+        "contracts":      int(total or 0),
         "ccPct":          cc_pct,
         "cspPct":         100 - cc_pct if total else 0,
         "topUnderlyings": top,

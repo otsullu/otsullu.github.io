@@ -1501,7 +1501,8 @@ function renderDteBands(db) {
 /* ── STATS FROM JSON ────────────────────────────────────────────── */
 function applyStats(s) {
   // PRIVACY: stats.json is public. It carries system numbers, days and
-  // percentages only; never dollar amounts, contract/trade/account counts.
+  // percentages, plus total trades and contracts (the owner's choice); never
+  // dollar amounts or account counts.
   setupCalendar(s.calendar);
 
   const a = s.activity || {};
@@ -1532,6 +1533,8 @@ function applyStats(s) {
   document.querySelectorAll('.vbRefresh').forEach(el => { el.textContent = v.refreshMinutes; });
   set('vbUnderlyings',   a.underlyings);
   set('vbDataPoints',    v.dataPointsPerCycle != null ? num(Math.round(v.dataPointsPerCycle / 1000) * 1000) : null);
+  set('velTrades',       a.trades != null ? num(a.trades) : null);
+  set('velContracts',    a.contracts != null ? num(a.contracts) : null);
   set('velTradingDays',  a.tradingDays);
   set('velSymbols',      v.symbolsMonitored);
   set('velOptionFields', v.optionFields);
