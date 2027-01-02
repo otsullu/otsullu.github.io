@@ -12,7 +12,9 @@
       "tpd": "27.61",
       "stake": "14470.00",
       "cagr": "100.53",
-      "openPnl": "-400.58"
+      "openPnl": "-400.58",
+      "tpdValue": "635.00",
+      "tpdDays": 23
     },
     {
       "position": 2,
@@ -23,7 +25,9 @@
       "tpd": "33.48",
       "stake": "14470.00",
       "cagr": "132.46",
-      "openPnl": "-220.58"
+      "openPnl": "-220.58",
+      "tpdValue": "770.00",
+      "tpdDays": 23
     }
   ],
   "realized": [

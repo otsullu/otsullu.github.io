@@ -1,4 +1,4 @@
-<main id="main-content" class="cmp-page">
+<main id="main-content" class="cmp-page cmp-home">
   <div class="container">
     <div class="breadcrumb-row">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -14,30 +14,54 @@
 
     <header class="article-header">
       <h1 class="article-title">{{title}}</h1>
+      <p class="cmp-updated">{{csvAsOf}}</p>
     </header>
     <section class="cmp-text" id="introduction" aria-label="Introduction">
 {{intro}}
     </section>
 
+    <div class="cmp-strip">
+    <nav class="cmp-tabs" aria-label="Campaign sections">
+      <a href="#scoreboard">Scoreboard</a>
+      <a href="#timeline">Real trades <span>{{tradeCount}}</span></a>
+      <a href="#episodes">Episodes <span>{{episodeCount}}</span></a>
+    </nav>
+    <a class="cmp-download" href="{{csvUrl}}" download>Download transactions (CSV)</a>
+    </div>
+
     <section id="scoreboard" aria-labelledby="scoreboard-h">
-      <h2 class="cmp-h2" id="scoreboard-h">Scoreboard</h2>
-      <div class="cmp-panel">
-{{scoreboard}}
-{{measures}}
+      <div class="cmp-head">
+        <div>
+          <h2 class="cmp-h2" id="scoreboard-h">Scoreboard</h2>
+          <p class="cmp-asof">{{panelAsOf}}</p>
+        </div>
       </div>
-      <div class="cmp-foot">
-        <details>
+      <div class="cmp-panel">
+      <div class="cmp-first">
+        <details class="cmp-about">
           <summary>About these numbers</summary>
-          <p>Net premium and shares come from the transactions file. {{profitNote}} The other figures were recorded by the platform when Episode {{measuresEpisode}} was published, and they stay fixed until the next episode.</p>
-          <p>TPD (Time Per Day) is the time value the open puts earn per calendar day. CAGR is the annual rate if that daily rate kept compounding for a year on the amount at stake. It is not an expected return, and it does not include the unrealized profit or loss. A hollow bar is a loss.</p>
-          <p>In the transactions file, StatusAfterRow shows the status of the position right after that row, not its status today.</p>
+          <dl class="cmp-terms">
+            <div><dt>ACB</dt><dd>Average cost basis: the average price paid per share.{{mathAcb}}</dd></div>
+            <div><dt>AACB</dt><dd>Adjusted average cost basis: ACB minus the net option premium per share.{{mathAacb}}</dd></div>
+            <div><dt>Inflow</dt><dd>Premium received for the puts sold, minus the cost of buying them back, after fees. It is money in hand, not profit.{{mathInflow}}</dd></div>
+            <div><dt>P&amp;L</dt><dd>Profit or loss on closed puts only, after fees. It is final.{{mathPnl}}</dd></div>
+            <div><dt>TPD</dt><dd>Time Per Day: the time value the open puts earn per calendar day. For each put, it is the time value left ÷ the days left, counting both the day of these figures and the expiry day. It is never more than the rate locked in when the put was sold.{{mathTpd}}</dd></div>
+            <div><dt>CAGR</dt><dd>The annual rate if TPD kept compounding for a year on the Stake. Stake is the lower of the strike and the stock price, × 100 for each contract. CAGR counts time value only, and it is not an expected return.{{mathCagr}}</dd></div>
+            <div><dt>From, To</dt><dd>From is the day the first put was sold. To is the day the row was last updated.</dd></div>
+          </dl>
+          <dl class="cmp-terms cmp-about-notes">
+            <div><dt>Rows</dt><dd>Each row is one contract, which is 100 shares. Opened: the first put is still open. Rolling: the put was bought back and replaced by a new one. TBD: not used yet.</dd></div>
+            <div><dt>Sources</dt><dd>Inflow and P&amp;L come from the transactions file, where the close columns stay blank while a put is open. TPD and CAGR were recorded by the platform for Episode {{measuresEpisode}} and stay fixed until the next episode.</dd></div>
+          </dl>
         </details>
-        <p class="cmp-download"><a href="{{csvUrl}}" download>Download transactions (CSV)</a><span>{{csvAsOf}}</span></p>
+        <h3>Acquired Shares</h3>
+      </div>
+{{scoreboard}}
       </div>
     </section>
 
     <section id="timeline" aria-labelledby="timeline-h">
-      <h2 class="cmp-h2" id="timeline-h">Every trade</h2>
+      <h2 class="cmp-h2" id="timeline-h">Real trades</h2>
       <div class="cmp-browser">
         <nav class="cmp-tree" aria-label="Screens by trade, newest first">{{tree}}</nav>
         <div class="cmp-view">

@@ -150,6 +150,61 @@ def export(cfg, path, trades=None):
 
 
 # ── PUBLIC DOWNLOAD ──────────────────────────────────────────────────
+def trades_path(csv_path, cfg):
+    """Private copy of the download, beside the transactions CSV, so --build-only works without the database."""
+    return csv_path.with_name(f"{cfg['symbol']}_Option-Trades.csv")
+
+
+def fetch_option_trades(cfg, account):
+    """Sam's query, as he wrote it. The download is a plain dump of it: never rename, add, drop or reformat
+    columns. Returns (column names from the database, rows)."""
+    import pyodbc
+    conn = pyodbc.connect(
+        r"DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost\SQLEXPRESS;"
+        "DATABASE=UlluMVP1DB;Trusted_Connection=yes;TrustServerCertificate=yes;", timeout=15)
+    try:
+        cur = conn.cursor()
+        cur.execute("""
+            select [StsCD], [StrkPrc], [ExprDT]
+                  ,[OpnOrdNum], [OpnDT], [OpnQty], [OpnPrm], [OpnFees], [OpnPrmAmt]
+                  ,[ClsOrdNum]
+                  ,case when [StsCD] <> '1-Open' then [ClsDT]     end as [ClsDT]
+                  ,case when [StsCD] <> '1-Open' then [ClsQty]    end as [ClsQty]
+                  ,case when [StsCD] <> '1-Open' then [ClsPrm]    end as [ClsPrm]
+                  ,case when [StsCD] <> '1-Open' then [ClsFees]   end as [ClsFees]
+                  ,case when [StsCD] <> '1-Open' then [ClsPrmAmt] end as [ClsPrmAmt]
+                  ,[NetPrmAmt]
+                  ,[OpnRecId], [ClsRecId], [ChainId]
+            from [trade].[vwOptionTradePair]
+            where [AcNum] = ? and [SYM] = ? and [OT] = 'P'
+            order by [OpnDT] desc, [OpnRecId] desc, [ClsDT] desc, [ClsRecId] desc
+        """, account, cfg["symbol"])
+        return [d[0] for d in cur.description], cur.fetchall()
+    finally:
+        conn.close()
+
+
+def option_trades_text(columns, trades):
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(columns)
+    w.writerows(trades)    # an empty cell is NULL
+    return out.getvalue()
+
+
+def check_option_trades(text, rows):
+    """The download must show the same money as the transactions the page is calculated from."""
+    trades = list(csv.DictReader(io.StringIO(text)))
+    def total(items, column):
+        return sum((Decimal(i[column]) for i in items if i[column]), Decimal(0))
+    for name, column, mine in (("opened", "OpnPrmAmt", [r for r in rows if r["Action"] == "STO"]),
+                               ("closed", "ClsPrmAmt", [r for r in rows if r["Action"] == "BTC"]),
+                               ("net", "NetPrmAmt", rows)):
+        got, want = total(trades, column), total(mine, "Net")
+        if got != want:
+            raise Stop(f"The download does not match the page ({name}): {got} in the download, {want} on the page.")
+
+
 def public_csv(cfg, text):
     """Name of the website copy, stamped with the local time its content last changed.
     Unchanged content keeps its name. Returns (path, older copies to remove)."""
@@ -177,7 +232,8 @@ def take_snapshot(cfg, rows):
         cur = conn.cursor()
         cur.execute("""
             SELECT [RecId], ABS([OpnQty]) AS [Qty], [TPD], [Stake], [CAGR],
-                   [ClsdChnNetPrmAmt] AS [Realized], [OnLnkClsNetPrmAmt] AS [OpenPnL], [CrnPrc]
+                   [ClsdChnNetPrmAmt] AS [Realized], [OnLnkClsNetPrmAmt] AS [OpenPnL], [CrnPrc],
+                   [ClsPrm], [OpnTV], [StrkPrc], [DTE], [OpnDT], [ExprDT]
             FROM [rpt].[vwOpenOptionPosition] WHERE [SYM] = ?""", cfg["symbol"])
         found = {str(r.RecId): r for r in cur.fetchall()}
         cur.execute("SELECT [TimeUpdated], [IsSession] FROM [mkt].[vwStockMark] WHERE [SYM] = ?", cfg["symbol"])
@@ -201,9 +257,16 @@ def take_snapshot(cfg, rows):
         if p.Realized.quantize(CENT) != net[chain] - Decimal(leg["Net"]):
             raise Stop(f"Position {i}: realized profit differs between the platform and the CSV.")
         size = 100 * p.Qty
+        # TPD = time value left / (DTE + 1), never above the rate locked in when the put was sold.
+        now = (max(p.ClsPrm - max(p.StrkPrc - p.CrnPrc, 0), 0), p.DTE + 1)
+        opened = (p.OpnTV, (p.ExprDT - p.OpnDT).days + 1)
+        value, days = min(now, opened, key=lambda x: x[0] / x[1])
+        if abs(value / days - p.TPD) > Decimal("0.0001"):
+            raise Stop(f"Position {i}: the TPD math does not give the platform's TPD.")
         positions.append({"position": i, "expiry": leg["Expiry"], "strike": leg["Strike"],
                           "contracts": abs(int(leg["Qty"])), "net": str(net[chain]),
                           "tpd": str((p.TPD * size).quantize(CENT)),
+                          "tpdValue": str((value * size).quantize(CENT)), "tpdDays": days,
                           "stake": str((p.Stake * size).quantize(CENT)),
                           "cagr": str(Decimal(p.CAGR).quantize(CENT)),
                           "openPnl": str(p.OpenPnL.quantize(CENT))})
@@ -222,31 +285,6 @@ def signed(v):
     return ("+" if v > 0 else "") + money(v)
 
 
-def slot(position):
-    """Each position keeps one color for good: slots 1 to 5, then gray."""
-    return f"p{position}" if position <= 5 else "p0"
-
-
-def put_name(strike):
-    return f"{money(strike).removesuffix('.00')} put"
-
-
-def position_name(p):
-    return f'Position {p["position"]} <span class="cmp-put">({put_name(p["strike"])})</span>'
-
-
-def bars(items, reach):
-    """One bar per position; length is the size of the number, and a loss is drawn hollow.
-    items: (position, name, value, text). reach: the value that fills the full width."""
-    out = []
-    for position, name, value, text in items:
-        fill = (f'<i class="{slot(position)}{" cmp-loss" if value < 0 else ""}" '
-                f'style="width:{abs(value) / reach * 100:.2f}%"></i>') if value else ""
-        out.append(f'<li><span class="cmp-name">{name}</span><span class="cmp-value">{text}</span>'
-                   f'<span class="cmp-track">{fill}</span></li>')
-    return f'<ul>{"".join(out)}</ul>'
-
-
 def long_date(iso):
     d = date.fromisoformat(iso)
     return f"{d:%B} {d.day}, {d.year}"
@@ -261,7 +299,7 @@ def panel_as_of(snap, rows):
     """Premium and shares follow the CSV, so they can be newer than the recorded figures."""
     newest = max(r["TradeDate"] for r in rows)
     if newest > snap["asOf"]:
-        return (f"Premium and shares include trades through {long_date(newest)}. "
+        return (f"Inflow, realized P&amp;L and shares include trades through {long_date(newest)}. "
                 f"Other figures as of {as_of(snap)}")
     return f"Figures as of {as_of(snap)}"
 
@@ -273,57 +311,58 @@ def episode_as_of(snap, published):
 
 
 def file_as_of(path):
-    """'As of' text for the download, from the time stamp in its name (Pacific time)."""
+    """When the transactions were last exported, from the time stamp in the file name (Pacific time)."""
     t = datetime.strptime(path.stem[-15:], "%Y-%m-%d-%H%M")
-    return f"As of {t:%B} {t.day}, {t.year}, {t.hour % 12 or 12}:{t:%M %p} PT"
+    return f"Last updated {t:%B} {t.day}, {t.year}, {t.hour % 12 or 12}:{t:%M %p} PT"
 
 
-def profit_note(snap):
-    both = sum(Decimal(r["amount"]) for r in snap["realized"]) + sum(Decimal(p["openPnl"]) for p in snap["positions"])
-    return (f"Net premium kept is cash received, not profit. On {long_date(snap['asOf'])}, "
-            f"realized plus unrealized profit or loss was {signed(both)}.")
-
-
-def measures(snap):
-    """Each total with one bar per position under it. No figure appears twice."""
-    pos = snap["positions"]
-    tpd = sum(Decimal(p["tpd"]) for p in pos)
-    stake = sum(Decimal(p["stake"]) for p in pos)
+def pace(snap):
+    """TPD and CAGR of all open puts together, as recorded for the episode."""
+    tpd = sum(Decimal(p["tpd"]) for p in snap["positions"])
+    stake = sum(Decimal(p["stake"]) for p in snap["positions"])
     # Same rule as the platform, on the pooled daily rate: (1 + TPD / Stake) ^ 365 - 1
-    cagr = ((1 + float(tpd / stake)) ** 365 - 1) * 100
-    realized = {r["position"]: Decimal(r["amount"]) for r in snap["realized"]}
-    earlier = sum(v for k, v in realized.items() if k not in {p["position"] for p in pos})
-    won, still = sum(realized.values()), sum(Decimal(p["openPnl"]) for p in pos)
-
-    def column(pick, show):
-        return [(p["position"], position_name(p), float(pick(p)), show(pick(p))) for p in pos]
-    done = column(lambda p: realized[p["position"]], signed)
-    live = column(lambda p: Decimal(p["openPnl"]), signed)
-    time = column(lambda p: Decimal(p["tpd"]), money)
-    pace = column(lambda p: Decimal(p["cagr"]), lambda v: f"{v:,.2f}%")
-
-    def largest(*columns):
-        return max(abs(v) for items in columns for _, _, v, _ in items) or 1
-    dollars = largest(done, live)    # both profit columns share one scale
-
-    def block(label, total, note, items, reach):
-        return (f'<section class="cmp-measure"><h3>{label}</h3><p class="cmp-total">{total}</p>'
-                f'<p class="cmp-kpi-note">{note}</p>{bars(items, reach)}</section>')
-    names = "".join(f'<li><b><i class="cmp-dot {slot(p["position"])}"></i>{position_name(p)}</b>'
-                    f'<span>{nice_date(p["expiry"])}</span></li>' for p in pos)
-    count = len(pos)
-    closed = f", {signed(earlier)} from positions now closed" if earlier else ""
-    return f"""
-  <div class="cmp-measures">
-    <section class="cmp-measure cmp-names"><h3>Open positions</h3><p class="cmp-total">{count}</p><p class="cmp-kpi-note">cash-secured puts</p><ul>{names}</ul></section>
-    {block("Realized", signed(won), "from closed puts" + closed, done, dollars)}
-    {block("Unrealized", signed(still), "if closed that day", live, dollars)}
-    {block("TPD", money(tpd), "time value earned per day", time, largest(time))}
-    {block("CAGR", f"{cagr:,.2f}%", "a pace, not a forecast", pace, largest(pace))}
-  </div>"""
+    return money(tpd), f"{((1 + float(tpd / stake)) ** 365 - 1) * 100:,.2f}%"
 
 
-# ── TEXT HELPERS ─────────────────────────────────────────────────────
+def math(rows, trades, snap):
+    """The calculation behind each term on the page, with today's numbers."""
+    def total(items, column):
+        return sum((Decimal(i[column]) for i in items), Decimal(0))
+    closed = [t for t in trades if t["StsCD"] != "1-Open"]
+    got = total([r for r in rows if r["Action"] == "STO"], "Net")
+    paid = -total([r for r in rows if r["Action"] == "BTC"], "Net")
+    inflow, sold, pnl = got - paid, total(closed, "OpnPrmAmt"), total(closed, "NetPrmAmt")
+    if sold - paid != pnl:
+        raise Stop("The P&L math does not add up.")
+    lines = [f"{money(sold)} received − {money(paid)} paid to buy back = {money(pnl)}"]
+    if inflow > 0:
+        lines.append(f"Share of Inflow: {money(pnl)} ÷ {money(inflow)} = {(pnl / inflow * 100).quantize(CENT)}%")
+    pos = snap["positions"]
+    tpd, cagr = pace(snap)
+    days = []
+    for p in pos:
+        if (Decimal(p["tpdValue"]) / p["tpdDays"]).quantize(CENT) != Decimal(p["tpd"]):
+            raise Stop(f"The TPD math of position {p['position']} does not add up.")
+        days.append(f"{put_name(p['strike'])}: {money(Decimal(p['tpdValue']))} ÷ {p['tpdDays']} days = {money(Decimal(p['tpd']))}")
+    stakes = [Decimal(p["stake"]) for p in pos]
+    if len(pos) > 1:
+        days.append(f"Total: {' + '.join(money(Decimal(p['tpd'])) for p in pos)} = {tpd}")
+    stake = " + ".join(money(s) for s in stakes) + (f" = {money(sum(stakes))}" if len(pos) > 1 else "")
+
+    def show(*items):
+        return "".join(f'<span class="cmp-math">{i}</span>' for i in items)
+    return {"mathInflow": show(f"{money(got)} received − {money(paid)} paid to buy back = {money(inflow)}"),
+            "mathPnl": show(*lines), "mathTpd": show(*days),
+            "mathCagr": show(f"Stake: {stake}", f"(1 + {tpd} ÷ {money(sum(stakes))})<sup>365</sup> − 1 = {cagr}"),
+            "mathAcb": show("Total paid for the shares ÷ Quantity", "Total: ACB × Quantity"),
+            "mathAacb": show("ACB − (net option premium ÷ Quantity)", "Total: AACB × Quantity")}
+
+
+def put_name(strike):
+    value = Decimal(strike)
+    return f"${value:,.0f} put" if value == value.to_integral() else f"${value:,.2f} put"
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -393,9 +432,9 @@ def opening_part(text):
     """The spoken series opening: without the lines above it and without the closing
     Professor Ullu note, because every episode already carries that note."""
     blocks = re.split(r"\n\s*\n", split_title(published_part(text))[1])
-    first = next((i for i, b in enumerate(blocks) if b.startswith("**PROFESSOR ULLU:**")), None)
+    first = next((i for i, b in enumerate(blocks) if b.startswith("**Professor Ullu:**")), None)
     if first is None or PROFESSOR_NOTE not in blocks[-1]:
-        raise Stop("The series opening must start with PROFESSOR ULLU and end with the Professor Ullu note.")
+        raise Stop("The series opening must start with Professor Ullu and end with the Professor Ullu note.")
     return "\n\n".join(blocks[first:-1])
 
 
@@ -511,59 +550,103 @@ def card(cfg, c, rows, root, episode):
 </section>"""
 
 
-def growth_chart(cfg, rows):
-    """Net premium after each trade: one column per order, split by position."""
-    chains = list(dict.fromkeys(r["ChainId"] for r in rows))
-    steps, running = {}, dict.fromkeys(chains, Decimal(0))
-    for r in rows:
-        running[r["ChainId"]] += Decimal(r["Net"])
-        steps[r["OrderId"]] = (r["TradeDate"], dict(running))
-    top = max(sum(after.values()) for _, after in steps.values())
-    key = {c["order"]: c["key"] for c in cfg["cards"]}
-    columns, before = [], Decimal(0)
-    for n, (order, (day, after)) in enumerate(steps.items()):
-        total = sum(after.values())
-        parts = "".join(f'<i class="{slot(k)}" style="height:{float(after[c] / total) * 100:.2f}%"></i>'
-                        for k, c in enumerate(chains, 1) if after[c] > 0)
-        words = f"{nice_date(day)}: {signed(total - before)}, total {money(total)}"
-        label = f'<b>${total:,.0f}</b>' if len(steps) <= 8 or n == len(steps) - 1 else "<b></b>"
-        tag, link = ("a", f' href="#{esc(key[order])}"') if order in key else ("span", "")
-        columns.append(f'<li><{tag} class="cmp-col"{link} aria-label="{esc(words)}">'
-                       f'<span class="cmp-plot"><span class="cmp-rise" style="height:{float(total / top) * 100:.2f}%">{label}<span class="cmp-stack">{parts}</span></span></span>'
-                       f'<time datetime="{day}">{nice_date(day).split(",")[0]}</time><span class="cmp-tip" aria-hidden="true">{esc(words)}</span></{tag}></li>')
-        before = total
-    return f'<ol class="cmp-growth" aria-label="Net premium after each trade">{"".join(columns)}</ol>'
+def contract_rows(trades, most):
+    """One row per contract, never more than `most`. Each put sold goes to the row its chain just left,
+    then to a row never used, then to any row that is free. So puts sold together still get one row each."""
+    lots = []
+    for t in sorted(trades, key=lambda t: (t["OpnDT"], int(t["OpnRecId"]))):
+        count = abs(int(t["OpnQty"]))
+        closed = t["StsCD"] != "1-Open"
+        each = Decimal(t["NetPrmAmt"]) / count
+        cents = [each.quantize(CENT)] * count
+        cents[0] += Decimal(t["NetPrmAmt"]).quantize(CENT) - sum(cents)    # the rows add up to the cent
+        for amount in cents:
+            free = [l for l in lots if l["closed"] and l["closed"] <= t["OpnDT"]]
+            lot = next((l for l in free if l["chain"] == t["ChainId"]), None)
+            if lot is None and len(lots) < most:
+                lot = {"from": t["OpnDT"], "inflow": Decimal(0), "pnl": Decimal(0), "puts": 0}
+                lots.append(lot)
+            elif lot is None:
+                if not free:
+                    raise Stop(f"More than {most} contracts are open at once on {t['OpnDT']}.")
+                lot = free[0]
+            lot["chain"], lot["closed"] = t["ChainId"], t["ClsDT"] if closed else ""
+            lot["puts"] += 1
+            lot["inflow"] += amount
+            lot["pnl"] += amount if closed else 0
+    return lots
 
 
-def scoreboard(cfg, rows, snap):
-    def total(action):
-        return sum(Decimal(r["Net"]) for r in rows if r["Action"] == action)
-    last, net = {}, {}
-    for r in rows:
-        last[r["ChainId"]] = r
-        net[r["ChainId"]] = net.get(r["ChainId"], Decimal(0)) + Decimal(r["Net"])
-    shares = sum(100 * abs(int(r["Qty"])) for r in rows if r["Action"] == "ASG")
-    waiting = {n: 100 * abs(int(r["Qty"])) for n, r in enumerate(last.values(), 1) if r["StatusAfterRow"] == "Open"}
-    goal = cfg["goalShares"]
-    legend = "".join(f'<li><i class="cmp-dot {slot(n)}"></i>Position {n}<b>{money(net[c])}</b></li>'
-                     for n, (c, r) in enumerate(last.items(), 1))
-    ahead = "".join(f'<i class="{slot(n)}" style="width:{q / goal * 100:.2f}%"></i>' for n, q in waiting.items())
+def scoreboard(cfg, rows, trades, snap, through):
+    if any(r["Action"] == "ASG" for r in rows):
+        raise Stop("Shares were acquired: ACB and AACB need the stock cost first.")
+    shares, acb, aacb = 0, Decimal(0), Decimal(0)
+    lots = contract_rows(trades, cfg["goalShares"] // 100)
+    inflow, pnl = sum(l["inflow"] for l in lots), sum(l["pnl"] for l in lots)
+    if inflow != sum(Decimal(r["Net"]) for r in rows):
+        raise Stop("The rows of the scoreboard do not add up to the transactions.")
+    body = ""
+    for n in range(1, cfg["goalShares"] // 100 + 1):
+        l = lots[n - 1] if n <= len(lots) else None
+        status = "TBD" if not l else "Closed" if l["closed"] else "Rolling" if l["puts"] > 1 else "Opened"
+        first, last = (l["from"], l["closed"] or through) if l else ("", "")
+        kind = "" if l else ' class="cmp-tbd"'
+        body += (f'<tr{kind}><td>{n}</td><td><span>{status}</span></td><td>{iso(first)}</td><td>{iso(last)}</td>'
+                 f'<td>{money(l["inflow"] if l else Decimal(0))}</td><td>{money(l["pnl"] if l else Decimal(0))}</td></tr>')
+    tpd, cagr = pace(snap)
+
+    def basis(name, unit):
+        return (f'<div class="cmp-tile"><h4>{name}</h4><p class="cmp-num">{money(unit)}</p><p class="cmp-sub">per share</p>'
+                f'<p class="cmp-sum"><span>Total</span>{money(unit * shares)}</p></div>')
     return f"""
-  <p class="cmp-asof">{panel_as_of(snap, rows)}</p>
-  <div class="cmp-hero">
-    <div>
-      <h3 class="cmp-label">Net premium kept</h3>
-      <p class="cmp-big">{money(sum(net.values()))}</p>
-      <p class="cmp-kpi-note">{money(total("STO"))} received, {money(-total("BTC"))} paid for buybacks, after fees</p>
-      <ul class="cmp-legend">{legend}</ul>
-    </div>
-    {growth_chart(cfg, rows)}
+  <div class="cmp-tiles cmp-held">
+    <div class="cmp-tile"><h4>Quantity</h4><p class="cmp-num">{shares}</p><p class="cmp-sub">shares</p></div>
+    {basis("ACB", acb)}
+    {basis("AACB", aacb)}
   </div>
-  <div class="cmp-goal">
-    <h3><b>{shares}</b> of {goal} shares owned</h3>
-    <span class="cmp-goal-bar"><i class="cmp-own" style="width:{shares / goal * 100:.2f}%"></i>{ahead}</span>
-    <p class="cmp-kpi-note">{sum(waiting.values())} more if every open put is assigned</p>
+  <h3>Cash Secured Puts</h3>
+  <div class="cmp-tiles cmp-csp">
+    {rings(inflow, pnl)}
+    <div class="cmp-tile cmp-pace"><h4>TPD</h4><p class="cmp-sub">Time value earned per day</p><p class="cmp-num">{tpd}</p></div>
+    <div class="cmp-tile cmp-pace"><h4>CAGR</h4><p class="cmp-sub">A pace, not a forecast</p><p class="cmp-num">{cagr}</p></div>
+    <div class="cmp-tile cmp-list">
+      <table class="cmp-puts">
+        <thead><tr><th scope="col">#</th><th scope="col">Status</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Inflow</th><th scope="col">P&amp;L</th></tr></thead>
+        <tbody>{body}</tbody>
+        <tfoot><tr><th scope="row" colspan="4">Total</th><td>{money(inflow)}</td><td>{money(pnl)}</td></tr></tfoot>
+      </table>
+    </div>
   </div>"""
+
+
+def iso(day):
+    """A date that can break only after the year, for phones."""
+    return f'{day[:5]}<wbr><span class="cmp-md">{day[5:]}</span>' if day else ""
+
+
+def rings(inflow, pnl):
+    """Inflow is the whole ring, 100%. P&L is its share of inflow. Both start at 12 o'clock."""
+    share = (pnl / inflow * 100).quantize(CENT) if inflow > 0 else None
+    fill = min(max(float(share or 0), 0), 100)
+    around, width = 2 * 3.14159265 * 66, 18
+    cap = width / around * 100    # round ends add one ring width, so the drawn line is shorter by that much
+    arc = "" if fill == 0 else (
+        f'<circle class="cmp-ring-pnl" cx="100" cy="100" r="66" pathLength="100" data-share="{share}" '
+        + ('/>' if fill == 100 else f'stroke-linecap="round" stroke-dasharray="{max(fill - cap, 0.01):.3f} 100" '
+                                    f'stroke-dashoffset="{-min(cap, fill) / 2:.3f}"/>'))
+    full = '<circle class="cmp-ring-in" cx="100" cy="100" r="88"/>' if inflow > 0 else ""
+    of = f"{share}%" if share is not None else ""
+    words = f"Inflow {money(inflow)}, 100.00%. P&L {money(pnl)}" + (f", {share}% of Inflow." if of else ".")
+
+    def figure(key, name, value, percent):
+        return (f'<div><dt><i class="{key}"></i>{name} <span class="cmp-sub">{percent}</span></dt>'
+                f'<dd class="cmp-num">{value}</dd></div>')
+    return f"""<div class="cmp-tile cmp-money">
+      <svg class="cmp-rings" viewBox="0 0 200 200" role="img" aria-label="{esc(words)}"><title>{esc(words)}</title>
+        <g transform="rotate(-90 100 100)"><circle class="cmp-ring-base" cx="100" cy="100" r="88"/><circle class="cmp-ring-base" cx="100" cy="100" r="66"/>{full}{arc}</g>
+      </svg>
+      <dl>{figure("cmp-key-in", "Inflow", money(inflow), "100.00%" if of else "")}{figure("cmp-key-pnl", "P&amp;L", money(pnl), f"{of} of Inflow" if of else "")}</dl>
+    </div>"""
 
 
 def fill(template, values):
@@ -578,6 +661,9 @@ def fill(template, values):
     main = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r"<main.*?</main>", page, re.S).group()))
     if "$" in main and not re.search(r'class="cmp-asof">[^<]*as of [A-Z][a-z]+ \d{1,2}, \d{4}', page):
         raise Stop(f"{template}: the page shows market figures without an as-of date.")
+    shouted = re.findall(r"\bPROFESSOR\b|\bULLU\b|\bSAM\b", main)
+    if shouted:
+        raise Stop(f"{template}: write Professor Ullu and Sam in proper case, never in capitals. Text readers mispronounce {shouted[0]}.")
     bad = CONTRACTION.findall(main) + re.findall("—", main)
     if bad:
         raise Stop(f"{template}: contractions or em-dashes found: {bad}")
@@ -633,18 +719,26 @@ def build(cfg, csv_path):
     if missing:
         print(f"  note: no card yet for order {', '.join(sorted(missing))}")
     cards = sorted(cfg["cards"], key=lambda c: in_order.get(c["order"], -1), reverse=True)
-    download, replaced = public_csv(cfg, text)
+    if not trades_path(csv_path, cfg).exists():
+        raise Stop("The download file is missing. Run this once without --build-only.")
+    trades_text = trades_path(csv_path, cfg).read_text(encoding="utf-8")
+    check_option_trades(trades_text, rows)
+    download, replaced = public_csv(cfg, trades_text)
     snap = json.loads(snapshot_path(cfg, cfg["episodes"][-1]["id"]).read_text(encoding="utf-8"))
+    trades = list(csv.DictReader(io.StringIO(trades_text)))
     parts = [card(cfg, c, rows, root, episodes[c["episode"]]) for c in cards]
     latest = episodes[cfg["episodes"][-1]["id"]]
-    outputs[page] = fill("campaign.html", {**common, "title": esc(cfg["title"]), "url": page,
+    outputs[page] = fill("campaign.html", {**common, **math(rows, trades, snap), "title": esc(cfg["title"]), "url": page,
         "description": esc(cfg["description"]), "published": cfg["episodes"][0]["published"],
-        "intro": markdown(f"{nice_date(cfg['episodes'][0]['published'])} · @Sam Vishwas\n\n{cfg['intro']}"), "scoreboard": scoreboard(cfg, rows, snap), "profitNote": profit_note(snap),
-        "csvAsOf": file_as_of(download), "measures": measures(snap), "measuresEpisode": esc(snap["episode"]),
+        "intro": markdown(f"{nice_date(cfg['episodes'][0]['published'])} · @Sam Vishwas\n\n{cfg['intro']}"), "scoreboard": scoreboard(cfg, rows, trades, snap,
+                                       max(download.stem[-15:-5], snap["asOf"])),
+        "csvAsOf": file_as_of(download), "panelAsOf": panel_as_of(snap, rows), "measuresEpisode": esc(snap["episode"]),
         "campaignNote": inline(latest["notes"][cfg["campaignNoteCode"]]),
         "csvUrl": f"/data/campaigns/{cfg['slug']}/{download.name}",
-        "episodes": "".join(f'<li><a href="{page}{i.lower()}/">{esc(i)}: {esc(e["title"])}</a></li>'
-                            for i, e in episodes.items()),
+        "episodes": "".join(f'<li><a href="{page}{e["id"].lower()}/"><strong>{esc(e["id"])}: {esc(episodes[e["id"]]["title"])}</strong>'
+                            f'<span>{esc(e["description"])}</span><time datetime="{e["published"]}">{nice_date(e["published"])}</time></a></li>'
+                            for e in reversed(cfg["episodes"])),
+        "tradeCount": str(len(cards)), "episodeCount": str(len(cfg["episodes"])),
         "tree": "".join(p[0] for p in parts), "cards": "".join(p[1] for p in parts)})
 
     ids = re.findall(r' id="([^"]+)"', outputs[page])
@@ -653,7 +747,7 @@ def build(cfg, csv_path):
         raise Stop(f"These image or section references are used twice: {', '.join(twice)}")
 
     # Every page passed its checks: write them all.
-    write_safely(download, text)
+    write_safely(download, trades_text)
     for f in replaced:
         if f != download:
             f.unlink()
@@ -671,7 +765,11 @@ def main(argv):
     try:
         csv_path = source_root(cfg) / "Data" / f"{cfg['symbol']}_Transactions.csv"
         if "--build-only" not in argv:
-            print(f"Exported {export(cfg, csv_path)} rows to {csv_path}")
+            trades = fetch_trades(cfg)
+            print(f"Exported {export(cfg, csv_path, trades)} rows to {csv_path}")
+            text = option_trades_text(*fetch_option_trades(cfg, trades[0].AcNum))
+            check_option_trades(text, make_rows(trades))
+            write_safely(trades_path(csv_path, cfg), text)
         if "--snapshot" in argv:
             rows = list(csv.DictReader(io.StringIO(csv_path.read_text(encoding="utf-8"))))
             snap = take_snapshot(cfg, rows)
